@@ -9,6 +9,7 @@ import PWAUpdatePrompt from './components/PWAUpdatePrompt';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/ScrollToTop';
 import RouteSeo from './components/RouteSeo';
+import ConsentLoader from './components/consent/ConsentLoader';
 import Home from './pages/Home';
 
 // Every page except Home is its own chunk, so the home page does not download
@@ -20,6 +21,7 @@ const ArticleDetail = lazy(() => import('./pages/ArticleDetail'));
 const DessertArticle = lazy(() => import('./pages/DessertArticle'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 const Checkout = lazy(() => import('./pages/Checkout'));
 const Careers = lazy(() => import('./pages/Careers'));
 const Profile = lazy(() => import('./pages/Profile'));
@@ -64,6 +66,7 @@ function App() {
       <CartProvider>
         <ScrollToTop />
         <RouteSeo />
+        <ConsentLoader />
 
         <Routes>
           {/* ===== مسیرهای عمومی ===== */}
@@ -78,6 +81,7 @@ function App() {
           <Route path="/articles/:slug" element={page(<ArticleDetail />)} />
           <Route path="/about" element={page(<About />)} />
           <Route path="/contact" element={page(<Contact />)} />
+          <Route path="/privacy" element={page(<Privacy />)} />
           <Route path="/checkout" element={page(<Checkout />)} />
           <Route path="/careers" element={page(<Careers />)} />
           <Route path="/profile" element={page(<Profile />)} />
