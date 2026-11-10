@@ -3,14 +3,14 @@
 // If you change an English text here, change it there too.
 export const PAGES = {
   '/': {
-    title: 'Kabab Dagh Nan Dagh | Iranian Restaurant in Doha, Qatar | Order Online',
+    title: 'Kabab Dagh Nan Dagh | Persian & Iranian Kebab Restaurant in Doha, Qatar',
     description:
-      'Authentic Iranian kebab and fresh nan in Doha, Qatar. Browse the menu, order online or through Talabat, and try Persian ice cream and Faloodeh Shirazi.',
+      'Iranian kebab and fresh nan on Salwa Road, Doha. Order online or via Talabat, Snoonu and Keeta. Open daily 10:00-01:00. Persian ice cream and Faloodeh Shirazi.',
   },
   '/menu': {
     title: 'Menu | Iranian Kebab, Breakfast & Combos in Doha | Kabab Dagh Nan Dagh',
     description:
-      'See the full Kabab Dagh Nan Dagh menu in Doha: Iranian kebabs, breakfast, combos, appetizers, drinks and Persian desserts. Order online.',
+      'Full menu of Iranian kebabs, breakfast, combos, appetizers, drinks and Persian desserts from Kabab Dagh Nan Dagh, Salwa Road, Doha. Order online for delivery.',
   },
   '/articles': {
     title: 'Articles & Stories | Kabab Dagh Nan Dagh Doha',

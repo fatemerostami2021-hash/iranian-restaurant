@@ -17,8 +17,8 @@ const PUBLIC_PATH = /^\/(menu(\/category\/[^/]+)?|articles(\/[^/]+)?|about|conta
 const PAGES = {
   '/': {
     en: {
-      t: 'Kabab Dagh Nan Dagh | Iranian Restaurant in Doha, Qatar | Order Online',
-      d: 'Authentic Iranian kebab and fresh nan in Doha, Qatar. Browse the menu, order online or through Talabat, and try Persian ice cream and Faloodeh Shirazi.',
+      t: 'Kabab Dagh Nan Dagh | Persian & Iranian Kebab Restaurant in Doha, Qatar',
+      d: 'Iranian kebab and fresh nan on Salwa Road, Doha. Order online or via Talabat, Snoonu and Keeta. Open daily 10:00-01:00. Persian ice cream and Faloodeh Shirazi.',
     },
     fa: {
       t: 'کباب داغ نان داغ | رستوران کباب ایرانی در دوحه قطر | سفارش آنلاین',
@@ -32,7 +32,7 @@ const PAGES = {
   '/menu': {
     en: {
       t: 'Menu | Iranian Kebab, Breakfast & Combos in Doha | Kabab Dagh Nan Dagh',
-      d: 'See the full Kabab Dagh Nan Dagh menu in Doha: Iranian kebabs, breakfast, combos, appetizers, drinks and Persian desserts. Order online.',
+      d: 'Full menu of Iranian kebabs, breakfast, combos, appetizers, drinks and Persian desserts from Kabab Dagh Nan Dagh, Salwa Road, Doha. Order online for delivery.',
     },
     fa: {
       t: 'منو | کباب ایرانی، صبحانه و کمبو در دوحه | کباب داغ نان داغ',
