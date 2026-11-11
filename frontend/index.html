@@ -69,6 +69,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Restaurant",
+      "@id": "https://kababdagh.com/#restaurant",
       "name": "Kabab Dagh Nan Dagh",
       "alternateName": "کباب داغ نان داغ",
       "image": [
@@ -133,7 +134,43 @@
       ],
       "sameAs": [
         "https://www.instagram.com/kabab.dagh.nan.dagh",
-        "https://www.tiktok.com/@kabab.dagh.nan.dagh"
+        "https://www.tiktok.com/@kabab.dagh.nan.dagh",
+        "https://angloinfo.com/doha/directory/lifestyle/restaurants-cafes/kabab-dagh-nan-dagh-iranian-restaurant-6af186f8c69d8"
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://kababdagh.com/#website",
+          "url": "https://kababdagh.com/",
+          "name": "Kabab Dagh Nan Dagh",
+          "alternateName": [
+            "كباب داغ نان داغ",
+            "کباب داغ نان داغ"
+          ],
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kababdagh.com/#restaurant"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kababdagh.com/#webpage",
+          "url": "https://kababdagh.com/",
+          "name": "Kabab Dagh Nan Dagh | Persian & Iranian Kebab Restaurant in Doha, Qatar",
+          "isPartOf": {
+            "@id": "https://kababdagh.com/#website"
+          },
+          "about": {
+            "@id": "https://kababdagh.com/#restaurant"
+          },
+          "inLanguage": "en"
+        }
       ]
     }
     </script>
