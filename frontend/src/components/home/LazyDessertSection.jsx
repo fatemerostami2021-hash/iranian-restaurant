@@ -37,34 +37,18 @@ export default function LazyDessertSection() {
     const el = ref.current;
     if (!el) return undefined;
 
-    // 1) desktop only: prefetch the small JS chunk during idle time; leave video bytes deferred
-    let idleId; let timer;
-    const prefetch = () => { loadSection().catch(() => {}); };
-    const schedule = () => {
-      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(prefetch, { timeout: 1200 });
-      else timer = setTimeout(prefetch, 800);
-    };
-    if (isDesktop()) {
-      if (document.readyState === 'complete') schedule();
-      else window.addEventListener('load', schedule, { once: true });
-    }
-
-    // 2) mount it shortly before it is visible
+    // Load the 3D dessert section only when it enters the viewport. An idle-time
+    // prefetch could request a stale chunk and leave React.lazy with a rejected import.
     let io;
     if (typeof IntersectionObserver === 'undefined') setShow(true);
     else {
       io = new IntersectionObserver(([e]) => {
         if (e.isIntersecting) { setShow(true); io.disconnect(); }
-      }, { rootMargin: isDesktop() ? '1400px 0px' : '0px 0px' });
+      }, { rootMargin: '0px 0px' });
       io.observe(el);
     }
 
-    return () => {
-      window.removeEventListener('load', schedule);
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-      clearTimeout(timer);
-      io?.disconnect();
-    };
+    return () => io?.disconnect();
   }, []);
 
   return (
