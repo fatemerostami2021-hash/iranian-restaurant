@@ -15,7 +15,7 @@ const visit = () => `
   <address>
     ${esc(SITE.name)}, ${esc(SITE.street)}, ${esc(SITE.city)}, ${esc(SITE.country)}<br>
     Phone: <a href="${SITE.phoneHref}">${esc(SITE.phone)}</a><br>
-    Email: <a href="mailto:${SITE.email}">${esc(SITE.email)}</a><br>
+    Email: <a href="mailto:${SITE.email.replace('@', '&#64;')}">${esc(SITE.email).replace('@', '&#64;')}</a><br>
     Opening hours: ${esc(SITE.hours)}<br>
     <a href="${SITE.mapsUrl}">Directions on Google Maps</a>
   </address>
