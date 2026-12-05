@@ -74,6 +74,28 @@ ${visit()}
 ${nav()}`;
 }
 
+export function categorySnapshot(dishes = [], categoryKey) {
+  const label = CATEGORY_LABELS[categoryKey] || 'Menu';
+  const items = dishes
+    .map((d) => {
+      const name = d?.name?.en || d?.name?.fa;
+      if (!name) return '';
+      const description = d?.description?.en ? ` - ${esc(clip(stripTags(d.description.en), 200))}` : '';
+      const price = typeof d.price === 'number' ? ` - QAR ${d.price}` : '';
+      return `<li><strong>${esc(name)}</strong>${price}${description}</li>`;
+    })
+    .filter(Boolean)
+    .join('');
+
+  return `
+<h1>${esc(label)} | Kabab Dagh Nan Dagh</h1>
+<p>Explore ${esc(label.toLowerCase())} at Kabab Dagh Nan Dagh in Doha, Qatar. Order online or through <a href="${SITE.talabatUrl}">Talabat</a>.</p>
+<ul>${items}</ul>
+<p><a href="/menu">See the full menu</a>.</p>
+${visit()}
+${nav()}`;
+}
+
 export function articlesSnapshot(articles = []) {
   const list = articles
     .map((a) => `<li><a href="/articles/${esc(a.slug)}">${esc(enTitle(a))}</a>${fmtDate(a.publishedAt) ? ` (${fmtDate(a.publishedAt)})` : ''} - ${esc(clip(enExcerpt(a), 180))}</li>`)

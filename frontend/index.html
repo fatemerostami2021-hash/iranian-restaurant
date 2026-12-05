@@ -45,7 +45,11 @@
     <meta name="apple-mobile-web-app-title" content="Kabab Dagh" />
     <meta name="mobile-web-app-capable" content="yes" />
 
-    <!-- canonical is set per page by RouteSeo (React) -->
+    <!-- Default metadata for the home page; RouteSeo and the SEO server replace it per route. -->
+    <link rel="canonical" href="https://kababdagh.com/" />
+    <meta name="author" content="Kabab Dagh Nan Dagh" />
+    <meta name="publisher" content="Kabab Dagh Nan Dagh" />
+    <meta name="creator" content="Kabab Dagh Nan Dagh" />
 
     <!-- ✅ Open Graph — عکس درست جایگزین شد -->
     <meta property="og:type" content="website" />
@@ -55,6 +59,7 @@
     <meta property="og:image" content="https://kababdagh.com/images/application/pwa-512x512.png" />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />
     <meta property="og:url" content="https://kababdagh.com" />
     <meta property="og:site_name" content="Kabab Dagh Nan Dagh" />
 
@@ -63,13 +68,13 @@
     <meta name="twitter:title" content="کباب داغ نان داغ | رستوران کباب ایرانی در دوحه قطر" />
     <meta name="twitter:description" content="رستوران کباب داغ نان داغ در دوحه قطر. سفارش آنلاین کباب، کترینگ و دلیوری." />
     <meta name="twitter:image" content="https://kababdagh.com/images/application/pwa-512x512.png" />
+    <meta name="twitter:domain" content="kababdagh.com" />
 
     <!-- ✅ Structured Data — عکس شکسته اصلاح شد -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Restaurant",
-      "@id": "https://kababdagh.com/#restaurant",
       "name": "Kabab Dagh Nan Dagh",
       "alternateName": "کباب داغ نان داغ",
       "image": [
@@ -134,44 +139,7 @@
       ],
       "sameAs": [
         "https://www.instagram.com/kabab.dagh.nan.dagh",
-        "https://www.tiktok.com/@kabab.dagh.nan.dagh",
-        "https://angloinfo.com/doha/directory/lifestyle/restaurants-cafes/kabab-dagh-nan-dagh-iranian-restaurant-6af186f8c69d8",
-        "https://www.tripadvisor.com/Restaurant_Review-g294009-d34807768-Reviews-Kabab_Dagh_Nan_Dagh-Doha.html"
-      ]
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://kababdagh.com/#website",
-          "url": "https://kababdagh.com/",
-          "name": "Kabab Dagh Nan Dagh",
-          "alternateName": [
-            "كباب داغ نان داغ",
-            "کباب داغ نان داغ"
-          ],
-          "inLanguage": "en",
-          "publisher": {
-            "@id": "https://kababdagh.com/#restaurant"
-          }
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://kababdagh.com/#webpage",
-          "url": "https://kababdagh.com/",
-          "name": "Kabab Dagh Nan Dagh | Persian & Iranian Kebab Restaurant in Doha, Qatar",
-          "isPartOf": {
-            "@id": "https://kababdagh.com/#website"
-          },
-          "about": {
-            "@id": "https://kababdagh.com/#restaurant"
-          },
-          "inLanguage": "en"
-        }
+        "https://www.tiktok.com/@kabab.dagh.nan.dagh"
       ]
     }
     </script>
@@ -183,18 +151,7 @@
       }
     </style>
     <link rel="preload" as="image" href="/images/hero/hero-poster-1280.webp" imagesrcset="/images/hero/hero-poster-640.webp 640w, /images/hero/hero-poster-800.webp 800w, /images/hero/hero-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high" />
-    <script>
-      // Route-specific LCP preload for /menu (the home page keeps its own static preload above)
-      (function () {
-        var p = location.pathname.replace(/\/+$/, '');
-        if (p !== '/menu') return;
-        var l = document.createElement('link');
-        l.rel = 'preload'; l.as = 'image';
-        l.href = '/images/hero/picture/Kebab-Dagh-menu-hero.webp';
-        l.setAttribute('fetchpriority', 'high');
-        document.head.appendChild(l);
-      })();
-    </script>
+    <script type="module" src="/src/route-bootstrap.js"></script>
     <style id="app-shell-css">
       #app-shell{position:absolute;top:0;left:0;right:0;z-index:50;pointer-events:none}
       #app-shell .sh-header{height:61px;background:#FFF8F0;border-bottom:1px solid rgba(211,47,47,.1)}
@@ -209,7 +166,6 @@
   <body>
     <div id="app-shell" aria-hidden="true"><div class="sh-header"></div><div class="sh-hero"><img src="/images/hero/hero-poster-1280.webp" srcset="/images/hero/hero-poster-640.webp 640w, /images/hero/hero-poster-800.webp 800w, /images/hero/hero-poster-1280.webp 1280w" sizes="100vw" alt="" width="1280" height="480" fetchpriority="high" decoding="async"></div></div>
     <div id="root"></div>
-    <script>if (location.pathname.replace(/\/+$/, '') !== '') { var s = document.getElementById('app-shell'); if (s) s.remove(); }</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

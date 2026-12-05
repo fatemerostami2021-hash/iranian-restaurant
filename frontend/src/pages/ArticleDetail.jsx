@@ -583,7 +583,7 @@ export default function ArticleDetail() {
               ref={contentRef}
               className={`article-content ${isDark ? 'text-gray-200' : 'text-[#3E2723]'}`}
               dangerouslySetInnerHTML={{
-                __html: DOMPurify.sanitize(content, { ADD_ATTR: ['id'] }),
+                __html: DOMPurify.sanitize(content, { ADD_ATTR: ['id'], RETURN_TRUSTED_TYPE: true }),
               }}
             />
 

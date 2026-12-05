@@ -49,7 +49,8 @@ export function renderShell(template, page = {}) {
 
   if (title) {
     html = html.replace(/<title>[\s\S]*?<\/title>/i, '');
-    html = html.replace(/<meta\s+(?:name|property)="(?:description|og:[^"]*|twitter:[^"]*)"[^>]*>\s*/gi, '');
+    html = html.replace(/<meta\s+(?:name|property)="(?:description|author|publisher|creator|og:[^"]*|twitter:[^"]*)"[^>]*>\s*/gi, '');
+    html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
   }
   if (noindex) {
     html = html.replace(/<meta\s+name="robots"[^>]*>\s*/i, '');
@@ -60,6 +61,9 @@ export function renderShell(template, page = {}) {
   if (title) {
     head.push(`<title>${esc(title)}</title>`);
     head.push(`<meta data-rh="true" name="description" content="${esc(description)}" />`);
+    head.push(`<meta data-rh="true" name="author" content="${esc(SITE.name)}" />`);
+    head.push(`<meta data-rh="true" name="publisher" content="${esc(SITE.name)}" />`);
+    head.push(`<meta data-rh="true" name="creator" content="${esc(SITE.name)}" />`);
     head.push(`<meta data-rh="true" property="og:type" content="${esc(ogType)}" />`);
     head.push(`<meta data-rh="true" property="og:site_name" content="${esc(SITE.name)}" />`);
     head.push(`<meta data-rh="true" property="og:locale" content="en_US" />`);
@@ -67,10 +71,13 @@ export function renderShell(template, page = {}) {
     head.push(`<meta data-rh="true" property="og:description" content="${esc(description)}" />`);
     head.push(`<meta data-rh="true" property="og:url" content="${esc(url)}" />`);
     head.push(`<meta data-rh="true" property="og:image" content="${esc(image)}" />`);
+    head.push('<meta data-rh="true" property="og:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />');
     head.push(`<meta data-rh="true" name="twitter:card" content="summary_large_image" />`);
+    head.push(`<meta data-rh="true" name="twitter:domain" content="kababdagh.com" />`);
     head.push(`<meta data-rh="true" name="twitter:title" content="${esc(title)}" />`);
     head.push(`<meta data-rh="true" name="twitter:description" content="${esc(description)}" />`);
     head.push(`<meta data-rh="true" name="twitter:image" content="${esc(image)}" />`);
+    head.push('<meta data-rh="true" name="twitter:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />');
   }
   if (noindex) head.push('<meta name="robots" content="noindex, follow" />');
   else if (title) head.push(`<link data-rh="true" rel="canonical" href="${esc(url)}" />`);

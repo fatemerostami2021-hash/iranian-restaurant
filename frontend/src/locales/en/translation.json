@@ -615,22 +615,5 @@
     "welcomeBack": "Welcome Back!",
     "online": "Online"
   },
-  "loading": "Loading...",
-  "cookie": {
-    "title": "We value your privacy",
-    "text": "We use essential cookies to make the site work and, only with your permission, analytics cookies to understand how it is used and improve it. You can change your choice at any time.",
-    "privacyLink": "Privacy policy",
-    "accept": "Accept all",
-    "reject": "Reject all",
-    "manage": "Manage",
-    "save": "Save choices",
-    "settingsTitle": "Cookie settings",
-    "necessary": "Strictly necessary",
-    "necessaryDesc": "Needed for the site to work: language, theme, cart and sign-in. Always on.",
-    "analytics": "Analytics",
-    "analyticsDesc": "Helps us understand which pages are used, through Google Analytics. Off unless you allow it.",
-    "marketing": "Marketing",
-    "marketingDesc": "We do not use marketing cookies at the moment. This choice is stored for future use.",
-    "close": "Close"
-  }
+  "loading": "Loading..."
 }

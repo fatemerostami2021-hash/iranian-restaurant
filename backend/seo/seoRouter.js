@@ -7,7 +7,7 @@ import { PAGES } from './pages.js';
 import { renderShell, esc, stripTags, clip, absUrl, breadcrumbLd } from './render.js';
 import {
   homeSnapshot, menuSnapshot, articlesSnapshot, articleSnapshot, dessertSnapshot,
-  contactSnapshot, aboutSnapshot, careersSnapshot,
+  categorySnapshot, contactSnapshot, aboutSnapshot, careersSnapshot,
 } from './snapshots.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -190,6 +190,34 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
         { '@context': 'https://schema.org', '@type': 'Menu', name: `${SITE.name} Menu`, url: `${SITE.origin}/menu`, inLanguage: 'en', hasMenuSection: sections },
         breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Menu', path: '/menu' }]),
       ],
+    });
+  }));
+
+  router.get('/menu/category/:categoryKey', guard(async (req, res) => {
+    const categoryKey = String(req.params.categoryKey || '').toLowerCase();
+    const label = CATEGORY_LABELS[categoryKey];
+    if (!label) {
+      return page(res, 404, {
+        title: 'Menu category not found | Kabab Dagh Nan Dagh',
+        description: 'This menu category could not be found.',
+        path: `/menu/category/${categoryKey}`,
+        noindex: true,
+      });
+    }
+
+    const dishes = (await getDishes()).filter((dish) => dish.category === categoryKey);
+    const title = `${label} | Menu | Kabab Dagh Nan Dagh, Doha`;
+    const description = `Explore ${label.toLowerCase()} at Kabab Dagh Nan Dagh in Doha, Qatar. Order online or through Talabat.`;
+    await page(res, 200, {
+      title,
+      description,
+      path: `/menu/category/${categoryKey}`,
+      snapshot: categorySnapshot(dishes, categoryKey),
+      jsonLd: [breadcrumbLd([
+        { name: 'Home', path: '/' },
+        { name: 'Menu', path: '/menu' },
+        { name: label, path: `/menu/category/${categoryKey}` },
+      ])],
     });
   }));
 
