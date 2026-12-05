@@ -195,7 +195,7 @@ app.use((err, req, res, next) => {
 mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/iranian-restaurant')
   .then(() => {
     console.log('✅ MongoDB connected');
-    app.listen(PORT, () => {
+    app.listen(PORT, '127.0.0.1', () => {
       console.log(`🚀 Server running on port ${PORT}`);
     });
   })
