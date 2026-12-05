@@ -41,7 +41,7 @@ export default function ArticleCard({ article }) {
       <div className="relative h-52 overflow-hidden bg-gray-100 dark:bg-gray-800">
         <img
           src={image}
-          alt={title}
+          alt=""
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
         />

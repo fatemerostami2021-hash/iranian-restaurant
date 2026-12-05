@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -71,7 +72,7 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
     });
 
   // ---------- responses ----------
-  const HTML_CSP = [
+  const htmlCsp = (nonce) => [
     "default-src 'self'",
     "base-uri 'self'",
     "font-src 'self' data: https://fonts.gstatic.com",
@@ -80,7 +81,7 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
     "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.googleusercontent.com https://via.placeholder.com",
     "media-src 'self' blob: data:",
     "object-src 'none'",
-    "script-src 'self' https://accounts.google.com https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://static.cloudflareinsights.com",
+    `script-src 'self' 'nonce-${nonce}' https://accounts.google.com https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://static.cloudflareinsights.com`,
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
     "connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://oauth2.googleapis.com https://www.googleapis.com https://cloudflareinsights.com",
@@ -92,9 +93,9 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
     'upgrade-insecure-requests',
   ].join('; ');
 
-  const sendHtml = (res, status, html) => {
+  const sendHtml = (res, status, html, nonce) => {
     // Keep Google OAuth popups working while isolating the page from unrelated origins.
-    res.setHeader('Content-Security-Policy', HTML_CSP);
+    res.setHeader('Content-Security-Policy', htmlCsp(nonce));
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.status(status).set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }).send(html);
@@ -103,7 +104,8 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
   const page = async (res, status, pageData) => {
     const t = template();
     if (!t) return res.status(503).type('text/plain').send('Frontend build not found');
-    return sendHtml(res, status, renderShell(t, pageData));
+    const nonce = randomBytes(18).toString('base64');
+    return sendHtml(res, status, renderShell(t, { ...pageData, nonce }), nonce);
   };
 
   const guard = (fn) => async (req, res, next) => {
@@ -183,7 +185,33 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
   // ---------- HTML pages ----------
   router.get('/', guard(async (req, res) => {
     const [articles, dishes] = await Promise.all([getArticles(), getDishes()]);
-    await page(res, 200, { ...PAGES['/'], path: '/', snapshot: homeSnapshot({ articles, dishes }) });
+    await page(res, 200, {
+      ...PAGES['/'],
+      path: '/',
+      snapshot: homeSnapshot({ articles, dishes }),
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${SITE.origin}/#website`,
+          url: `${SITE.origin}/`,
+          name: SITE.name,
+          alternateName: ['کباب داغ نان داغ', 'كباب داغ نان داغ'],
+          inLanguage: ['en', 'fa', 'ar'],
+          publisher: { '@id': `${SITE.origin}/#restaurant` },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `${SITE.origin}/#webpage`,
+          url: `${SITE.origin}/`,
+          name: PAGES['/'].title,
+          isPartOf: { '@id': `${SITE.origin}/#website` },
+          about: { '@id': `${SITE.origin}/#restaurant` },
+          inLanguage: 'en',
+        },
+      ],
+    });
   }));
 
   router.get('/menu', guard(async (req, res) => {

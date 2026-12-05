@@ -95,7 +95,7 @@ export default function Footer() {
                   href={social.href} 
                   target="_blank" 
                   rel="noreferrer"
-                  aria-label={social.label} className={`w-7 h-7 rounded-full flex items-center justify-center ${mutedClass} ${social.color} border ${isDark ? 'border-white/10' : 'border-[#D32F2F]/10'} transition-all duration-300`}
+                  aria-label={`${social.label} — Kabab Dagh Nan Dagh`} className={`w-7 h-7 rounded-full flex items-center justify-center ${mutedClass} ${social.color} border ${isDark ? 'border-white/10' : 'border-[#D32F2F]/10'} transition-all duration-300`}
                 >
                   <social.icon size={13} />
                 </a>
@@ -214,7 +214,7 @@ export default function Footer() {
                   href={social.href} 
                   target="_blank" 
                   rel="noreferrer"
-                  aria-label={social.label} className={`w-10 h-10 rounded-full flex items-center justify-center ${mutedClass} ${social.color} border ${isDark ? 'border-white/10' : 'border-[#D32F2F]/10'} transition-all duration-300 shrink-0`}
+                  aria-label={`${social.label} — Kabab Dagh Nan Dagh`} className={`w-10 h-10 rounded-full flex items-center justify-center ${mutedClass} ${social.color} border ${isDark ? 'border-white/10' : 'border-[#D32F2F]/10'} transition-all duration-300 shrink-0`}
                 >
                   <social.icon size={18} />
                 </a>

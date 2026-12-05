@@ -42,6 +42,7 @@ export function renderShell(template, page = {}) {
     noindex = false,
     jsonLd = [],
     snapshot = '',
+    nonce = '',
   } = page;
 
   let html = template;
@@ -87,6 +88,11 @@ export function renderShell(template, page = {}) {
 
   if (snapshot) {
     html = html.replace(/<div id="root">\s*<\/div>/, () => `<div class="seo-snapshot">${snapshot}</div><div id="root"></div>`);
+  }
+  if (nonce) {
+    html = html.replace(/<script\b([^>]*)>/gi, (tag, attrs) =>
+      /\bnonce\s*=/.test(attrs) ? tag : `<script${attrs} nonce="${esc(nonce)}">`,
+    );
   }
   return html;
 }
