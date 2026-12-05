@@ -21,15 +21,14 @@ export const absUrl = (u) => {
 const jsonLdTag = (obj) =>
   `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
-// The snapshot is real HTML for crawlers that do not run JavaScript. It is visually hidden
-// (screen-reader style) so people never see an unstyled page flash before React starts,
-// and React replaces it as soon as it mounts.
+// The snapshot is real HTML for crawlers that do not run JavaScript. Keep it outside
+// #root so createRoot and third-party DOM transforms cannot mutate React-owned nodes.
 const SNAPSHOT_CSS =
   '<style data-seo>.seo-snapshot{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>';
 
 /**
  * Takes the built frontend/dist/index.html and returns it with page-specific
- * <title>, meta, canonical, JSON-LD and a text snapshot inside #root.
+ * <title>, meta, canonical, JSON-LD and a text snapshot beside #root.
  * Tags React Helmet also emits carry data-rh="true", so Helmet replaces them cleanly
  * (no duplicates). JSON-LD has no data-rh, so Helmet leaves it alone.
  */
@@ -87,7 +86,7 @@ export function renderShell(template, page = {}) {
   html = html.replace('</head>', () => `${head.join('\n    ')}\n  </head>`);
 
   if (snapshot) {
-    html = html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root"><main class="seo-snapshot">${snapshot}</main></div>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, () => `<div class="seo-snapshot">${snapshot}</div><div id="root"></div>`);
   }
   return html;
 }

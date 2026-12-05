@@ -55,7 +55,7 @@ export default function LazyDessertSection() {
     else {
       io = new IntersectionObserver(([e]) => {
         if (e.isIntersecting) { setShow(true); io.disconnect(); }
-      }, { rootMargin: isDesktop() ? '1400px 0px' : '400px 0px' });
+      }, { rootMargin: isDesktop() ? '1400px 0px' : '0px 0px' });
       io.observe(el);
     }
 
