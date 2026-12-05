@@ -2,6 +2,9 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <!-- Initialize Trusted Types before Cloudflare's injected email decoder runs. -->
+    <script src="/purify.min.js"></script>
+    <script src="/trusted-types-bootstrap.js"></script>
 
     <!-- ✅ Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
