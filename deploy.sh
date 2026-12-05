@@ -64,7 +64,7 @@ deploy_backend() {
     preflight
     local BE="$REMOTE_DIR/backend"
     local NODE_V NMAJ REST NMIN
-    NODE_V=$($SSH "$SERVER" "node -v" | tr -d 'v\r')
+  NODE_V=$($SSH "$SERVER" "/opt/node-v24.23.0-linux-x64/bin/node -v" | tr -d 'v\r')  
     NMAJ=${NODE_V%%.*}; REST=${NODE_V#*.}; NMIN=${REST%%.*}
     if (( NMAJ < 20 || (NMAJ == 20 && NMIN < 9) )); then
         log_err "Server Node is v$NODE_V but sharp needs >= 20.9. Aborting before upload."; exit 1
@@ -86,7 +86,7 @@ deploy_backend() {
         -C backend . | $SSH "$SERVER" "mkdir -p $BE && tar -xzf - -C $BE" \
         || { log_err "Upload failed!"; exit 1; }
     log_info "Installing production dependencies & restarting PM2..."
-    $SSH "$SERVER" "cd $BE && npm install --production && pm2 restart $PM2_NAME && pm2 save"
+ $SSH "$SERVER" "cd $BE && export PATH=/opt/node-v24.23.0-linux-x64/bin:\$PATH && npm install --production && if pm2 describe $PM2_NAME >/dev/null 2>&1; then pm2 restart $PM2_NAME; else pm2 start server.js --name $PM2_NAME --interpreter /opt/node-v24.23.0-linux-x64/bin/node; fi && pm2 save"
     $SSH "$SERVER" "pm2 logs $PM2_NAME --lines 15 --nostream" || true
     log_ok "Backend deployed successfully!"
 }
