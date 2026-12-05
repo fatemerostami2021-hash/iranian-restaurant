@@ -7,9 +7,7 @@ import { FiVolume2, FiVolumeX } from 'react-icons/fi';
 const POSTER_640 = '/images/hero/hero-poster-640.webp';
 const POSTER_800 = '/images/hero/hero-poster-800.webp';
 const POSTER_1280 = '/images/hero/hero-poster-1280.webp';
-const VIDEO_MOBILE = '/videos/hero-540.mp4';
 const VIDEO_DESKTOP = '/videos/hero-720.mp4';
-const VIDEO_ORIGINAL = '/videos/hero.mp4'; // fallback if the light versions are missing
 
 const canPlayVideo = () => {
   const c = navigator.connection;
@@ -28,12 +26,13 @@ export default function HeroVideo() {
     setIsMuted(!isMuted);
   };
 
-  // Poster first (it is the LCP image). The video is attached only after the page has
-  // loaded and the browser is idle, using a small file on mobile.
+  // Keep the poster as the mobile hero so it does not compete with visible content.
+  // The actual 3D sections remain independently lazy-loaded when they approach view.
+  // Desktop video is attached only after the page has loaded and the browser is idle.
   useEffect(() => {
-    if (!canPlayVideo()) return undefined;
     const mobile = window.matchMedia('(max-width: 767px)').matches;
-    const start = () => setSources([mobile ? VIDEO_MOBILE : VIDEO_DESKTOP, VIDEO_ORIGINAL]);
+    if (mobile || !canPlayVideo()) return undefined;
+    const start = () => setSources([VIDEO_DESKTOP]);
 
     let idleId;
     let timer;
@@ -88,7 +87,7 @@ export default function HeroVideo() {
         {/* ===== دکمه کنترل صدا ===== */}
         <button
           onClick={toggleMute}
-          className="absolute bottom-6 right-6 z-20 p-3 rounded-full bg-black/50 backdrop-blur-sm hover:bg-black/70 transition-all duration-300 text-white border border-white/20"
+          className="absolute bottom-6 right-6 z-20 hidden md:block p-3 rounded-full bg-black/50 backdrop-blur-sm hover:bg-black/70 transition-all duration-300 text-white border border-white/20"
           aria-label={isMuted ? 'فعال کردن صدا' : 'قطع کردن صدا'}
         >
           {isMuted ? <FiVolumeX size={20} /> : <FiVolume2 size={20} />}

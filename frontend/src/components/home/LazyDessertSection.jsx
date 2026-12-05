@@ -3,8 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 const loadSection = () => import('./DessertSection');
 const DessertSection = lazy(loadSection);
 
-// Same files DessertCanvas uses (never the 4MB dessert-hero.mp4)
-const VIDEO_DESKTOP = '/images/desserts/dessert-hero-1280.mp4?v=3';
+// Same poster DessertCanvas uses (video is loaded when the section approaches view)
 const POSTER = '/images/desserts/dessert-poster.webp?v=3';
 const BG = '#1a0d10';
 const STAGE_H = 'clamp(480px, 78svh, 760px)';
@@ -13,21 +12,6 @@ const isDesktop = () => typeof window !== 'undefined' && window.matchMedia('(min
 const stageHeight = () => (isDesktop() ? 'clamp(480px, 86svh, 1000px)' : STAGE_H);
 // Reserve the hero's height only until the real section replaces it (then the real height rules).
 const reserve = () => ({ position: 'relative', minHeight: `calc(${stageHeight()} + 120px)` });
-
-// Desktop only: warm the video bytes during idle time. On mobile nothing is fetched
-// until the section is actually close to the screen.
-let warmed = null;
-const warmVideo = () => {
-  if (warmed || typeof document === 'undefined' || !isDesktop()) return;
-  const c = navigator.connection;
-  if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-  warmed = document.createElement('video');
-  warmed.preload = 'auto';
-  warmed.muted = true;
-  warmed.playsInline = true;
-  warmed.src = VIDEO_DESKTOP;
-  warmed.load();
-};
 
 // The poster is requested only once the section is near; before that it is a plain dark block.
 function Skeleton({ box, withPoster }) {
@@ -53,9 +37,9 @@ export default function LazyDessertSection() {
     const el = ref.current;
     if (!el) return undefined;
 
-    // 1) desktop only: fetch JS + video during idle time
+    // 1) desktop only: prefetch the small JS chunk during idle time; leave video bytes deferred
     let idleId; let timer;
-    const prefetch = () => { loadSection().catch(() => {}); warmVideo(); };
+    const prefetch = () => { loadSection().catch(() => {}); };
     const schedule = () => {
       if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(prefetch, { timeout: 1200 });
       else timer = setTimeout(prefetch, 800);

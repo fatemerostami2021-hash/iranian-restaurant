@@ -53,8 +53,7 @@ deploy_frontend() {
         || { log_err "dist.new/index.html missing. Aborting, live site untouched."; exit 1; }
     log_info "Swapping dist.new -> dist (previous dist kept as dist.old)..."
     $SSH "$SERVER" "set -e; mkdir -p $FE/dist.new/assets; if [ -d $FE/dist/assets ]; then cp -an $FE/dist/assets/. $FE/dist.new/assets/ || true; fi; rm -rf $FE/dist.old; if [ -d $FE/dist ]; then mv $FE/dist $FE/dist.old; fi; mv $FE/dist.new $FE/dist"
-    log_info "Reloading Nginx..."
-    $SSH "$SERVER" "sudo nginx -t && sudo systemctl reload nginx"
+    log_info "Static files are live after the directory swap; no Nginx configuration changed, so no reload is needed."
     log_ok "Frontend deployed successfully!"
     log_info "Rollback if needed: $SSH $SERVER \"cd $FE && mv dist dist.bad && mv dist.old dist\""
 }
@@ -96,12 +95,12 @@ echo -e "${CYAN}  🚀 Kabab Dagh Deploy Tool${NC}"
 echo -e "${CYAN}  Target: ${TARGET}${NC}"
 echo -e "${CYAN}═══════════════════════════════════════\n${NC}"
 
-if [[ "$TARGET" == "backend" || "$TARGET" == "all" ]]; then
-    deploy_backend
-    echo ""
-fi
 if [[ "$TARGET" == "frontend" || "$TARGET" == "all" ]]; then
     deploy_frontend
+    echo ""
+fi
+if [[ "$TARGET" == "backend" || "$TARGET" == "all" ]]; then
+    deploy_backend
     echo ""
 fi
 

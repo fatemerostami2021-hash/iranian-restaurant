@@ -71,11 +71,31 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
     });
 
   // ---------- responses ----------
+  const HTML_CSP = [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+    "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.googleusercontent.com https://via.placeholder.com",
+    "media-src 'self' blob: data:",
+    "object-src 'none'",
+    "script-src 'self' https://accounts.google.com https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://static.cloudflareinsights.com",
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+    "connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://oauth2.googleapis.com https://www.googleapis.com https://cloudflareinsights.com",
+    "frame-src https://accounts.google.com https://www.google.com https://maps.google.com",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "trusted-types default dompurify",
+    "require-trusted-types-for 'script'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+
   const sendHtml = (res, status, html) => {
-    // helmet's CSP/COOP would break inline handlers and the Google sign-in popup on the SPA shell
-    res.removeHeader('Content-Security-Policy');
-    res.removeHeader('Content-Security-Policy-Report-Only');
-    res.removeHeader('Cross-Origin-Opener-Policy');
+    // Keep Google OAuth popups working while isolating the page from unrelated origins.
+    res.setHeader('Content-Security-Policy', HTML_CSP);
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.status(status).set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }).send(html);
   };

@@ -4,6 +4,15 @@ import DOMPurify from 'dompurify';
 // does not need to allow executable inline scripts.
 const path = window.location.pathname.replace(/\/+$/, '');
 
+// Activate the non-blocking Google Fonts stylesheet after it has downloaded;
+// keeping this handler in an external module allows script-src-attr 'none'.
+const fontStylesheet = document.querySelector('[data-font-stylesheet]');
+if (fontStylesheet) {
+  const activateFontStylesheet = () => { fontStylesheet.media = 'all'; };
+  if (fontStylesheet.sheet) activateFontStylesheet();
+  else fontStylesheet.addEventListener('load', activateFontStylesheet, { once: true });
+}
+
 // Enforce Trusted Types without breaking Google sign-in or the site's analytics
 // loader. HTML passed to a string sink is sanitized; script URLs must use an
 // origin already allowed by the Content Security Policy.
