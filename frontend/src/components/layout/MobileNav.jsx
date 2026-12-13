@@ -5,6 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MdMenuBook,
+  MdRestaurant,
+  MdEventSeat,
+  MdPhotoLibrary,
   MdArticle,
   MdInfo,
   MdPhoneInTalk,
@@ -24,6 +27,9 @@ import { useEffect } from 'react';
 
 const navItems = [
   { key: 'menu', label: 'nav.menu', icon: MdMenuBook, href: '/' },
+  { key: 'restaurant', label: 'nav.restaurant', icon: MdRestaurant, href: '/restaurant' },
+  { key: 'reservation', label: 'nav.reservation', icon: MdEventSeat, href: '/reservation' },
+  { key: 'gallery', label: 'nav.gallery', icon: MdPhotoLibrary, href: '/gallery' },
   { key: 'articles', label: 'nav.articles', icon: MdArticle, href: '/articles' },
   { key: 'about', label: 'nav.about', icon: MdInfo, href: '/about' },
   { key: 'contact', label: 'nav.contact', icon: MdPhoneInTalk, href: '/contact' },

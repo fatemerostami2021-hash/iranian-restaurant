@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import { FiShoppingBag } from 'react-icons/fi';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useAllDishes } from '../hooks/useAllDishes';
 import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
@@ -22,6 +23,8 @@ export default function MenuHome() {
   const { cart, totalPrice } = useCart();
   const isDark = theme === 'dark';
   const lang = (i18n.language || 'en').slice(0, 2);
+  const reduce = useReducedMotion();
+  const isRtl = lang === 'fa' || lang === 'ar';
   const [searchParams] = useSearchParams();
   const highlightId = searchParams.get('highlight');
   const urlCategory = searchParams.get('category');
@@ -86,9 +89,9 @@ export default function MenuHome() {
   };
 
   const bg = isDark ? 'bg-[#1C1C1C]' : 'bg-[#FFF8F0]';
-  const text = isDark ? 'text-[#F7F0E6]' : 'text-[#1A1A1A]';
+  const text = isDark ? 'text-white' : 'text-[#111111]';
   const accentBg = isDark ? 'bg-[#FFD700] text-black' : 'bg-[#D32F2F] text-white';
-  const chip = isDark ? 'bg-[#2D2D2D] text-gray-200 border-white/10' : 'bg-white text-gray-700 border-[#E8DDD0]';
+  const chip = isDark ? 'bg-[#2D2D2D] text-gray-100 border-white/10' : 'bg-white text-[#1A1A1A] border-[#D9CBB8]';
 
   return (
     <div className={`${bg} transition-colors duration-300 min-h-[70vh]`}>
@@ -105,7 +108,7 @@ export default function MenuHome() {
               aria-selected={activeKey === key}
               data-chip={key}
               onClick={() => goTo(key)}
-              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border whitespace-nowrap transition-colors ${
+              className={`shrink-0 px-5 py-2.5 rounded-full text-[15px] font-bold border whitespace-nowrap transition-colors ${
                 activeKey === key ? `${accentBg} border-transparent font-bold shadow-md` : chip
               }`}
             >
@@ -135,11 +138,18 @@ export default function MenuHome() {
               aria-labelledby={`cat-title-${key}`}
               className="scroll-mt-[calc(var(--header-h)+4.25rem)] mb-12 last:mb-0"
             >
-              <h2 id={`cat-title-${key}`} className={`text-xl sm:text-2xl font-extrabold mb-5 flex items-center gap-3 ${text}`}>
+              <motion.h2
+                id={`cat-title-${key}`}
+                initial={reduce ? false : { opacity: 0, x: isRtl ? 50 : -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+                className={`text-2xl sm:text-3xl font-black mb-5 flex items-center gap-3 ${text}`}
+              >
                 <span className={`w-1.5 h-7 rounded-full ${isDark ? 'bg-[#FFD700]' : 'bg-[#D32F2F]'}`} />
                 {label(key)}
-                <span className={`text-sm font-medium ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>{items.length}</span>
-              </h2>
+                <span className={`text-base font-bold ${isDark ? 'text-gray-400' : 'text-[#555555]'}`}>{items.length}</span>
+              </motion.h2>
 
               {key === 'dessert' && <DessertArticleCard lang={lang} isDark={isDark} />}
 
@@ -151,6 +161,7 @@ export default function MenuHome() {
                     highlight={dish._id === highlightId}
                     onQuickView={setQuickViewDish}
                     priority={si === 0 && i === 0}
+                    index={i}
                   />
                 ))}
               </div>

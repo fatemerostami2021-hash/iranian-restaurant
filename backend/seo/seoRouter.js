@@ -9,6 +9,7 @@ import { renderShell, esc, stripTags, clip, absUrl, breadcrumbLd } from './rende
 import {
   homeSnapshot, menuSnapshot, articlesSnapshot, articleSnapshot, dessertSnapshot,
   categorySnapshot, contactSnapshot, aboutSnapshot, careersSnapshot,
+  restaurantSnapshot, reservationSnapshot, gallerySnapshot,
 } from './snapshots.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -140,6 +141,9 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
       ...articles
         .filter((a) => a.slug && a.slug !== DESSERT_ARTICLE_SLUG)
         .map((a) => ({ loc: `/articles/${a.slug}`, lastmod: day(a.updatedAt || a.publishedAt) })),
+      { loc: '/restaurant' },
+      { loc: '/reservation' },
+      { loc: '/gallery' },
       { loc: '/about' },
       { loc: '/contact' },
       { loc: '/careers' },
@@ -160,8 +164,11 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
       `> Iranian (Persian) restaurant on Salwa Road in Doha, Qatar. Iranian kebabs, fresh nan, breakfast, combo meals, appetizers, drinks and Persian desserts (bastani sonnati ice cream, Faloodeh Shirazi). Order online or through Talabat.`,
       '',
       '## Key pages',
-      `- [Home](${SITE.origin}/): Overview of the restaurant in Doha`,
+      `- [Home / Menu](${SITE.origin}/): The menu of the restaurant in Doha, grouped by category`,
       `- [Menu](${SITE.origin}/menu): Full menu with prices in QAR`,
+      `- [Iranian Restaurant](${SITE.origin}/restaurant): About the restaurant, VIP dining and the atmosphere`,
+      `- [Restaurant gallery](${SITE.origin}/gallery): Photos of the dining hall, VIP rooms, open kitchen and Persian ice cream`,
+      `- [Reservation & online order](${SITE.origin}/reservation): Reserve a table or VIP table, order by website, WhatsApp, phone, Snoonu, Talabat or Keeta`,
       `- [Contact & location](${SITE.origin}/contact): Address, phone, opening hours, directions`,
       `- [About](${SITE.origin}/about): About the restaurant`,
       '',
@@ -325,6 +332,30 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
       ],
     });
   }));
+
+  router.get('/restaurant', guard(async (req, res) => {
+    const articles = await getArticles();
+    await page(res, 200, {
+      ...PAGES['/restaurant'],
+      path: '/restaurant',
+      snapshot: restaurantSnapshot({ articles }),
+      jsonLd: [breadcrumbLd([{ name: 'Menu', path: '/' }, { name: 'Iranian Restaurant', path: '/restaurant' }])],
+    });
+  }));
+  router.get('/reservation', guard((req, res) => page(res, 200, {
+    ...PAGES['/reservation'],
+    path: '/reservation',
+    snapshot: reservationSnapshot(),
+    jsonLd: [breadcrumbLd([{ name: 'Menu', path: '/' }, { name: 'Reservation', path: '/reservation' }])],
+  })));
+  router.get('/gallery', guard((req, res) => page(res, 200, {
+    ...PAGES['/gallery'],
+    path: '/gallery',
+    snapshot: gallerySnapshot(),
+    jsonLd: [breadcrumbLd([{ name: 'Menu', path: '/' }, { name: 'Gallery', path: '/gallery' }])],
+  })));
+  // the old landing page moved to /restaurant
+  router.get('/home', (req, res) => res.redirect(301, '/restaurant'));
 
   router.get('/about', guard((req, res) => page(res, 200, { ...PAGES['/about'], path: '/about', snapshot: aboutSnapshot() })));
   router.get('/contact', guard((req, res) => page(res, 200, { ...PAGES['/contact'], path: '/contact', snapshot: contactSnapshot() })));

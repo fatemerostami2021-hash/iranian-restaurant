@@ -7,7 +7,10 @@
     "about": "About Us",
     "contact": "Contact Us",
     "cart": "Cart",
-    "careers": "Careers"
+    "careers": "Careers",
+    "restaurant": "Iranian Restaurant",
+    "reservation": "Reservation & online order",
+    "gallery": "Restaurant Gallery"
   },
   "hero": {
     "title": "Authentic Iranian Taste",
@@ -637,6 +640,9 @@
       "about": "About us",
       "contact": "Contact & location",
       "careers": "Careers",
+      "restaurant": "Iranian Restaurant",
+      "reservation": "Table reservation & online order",
+      "gallery": "Restaurant gallery",
       "dessertArticle": "Persian ice cream & Faloodeh in Qatar"
     },
     "noResults": "Nothing found",
@@ -652,5 +658,73 @@
   "bottomBar": {
     "openMenu": "Open menu",
     "account": "My account"
+  },
+  "reservationPage": {
+    "vipRooms": "VIP rooms with traditional seating",
+    "vipRoomsText": "Private rooms with carpets and floor cushions for family and friends. Choose \"VIP table\" when you reserve.",
+    "title": "Table Reservation & Online Order",
+    "subtitle": "Book a standard or VIP table, or order online right now.",
+    "reserveTitle": "Reserve a table",
+    "reserveHint": "Your request opens in the restaurant's WhatsApp and our team confirms the booking.",
+    "name": "Full name",
+    "phone": "Phone number",
+    "date": "Date",
+    "time": "Time",
+    "guests": "Guests",
+    "seating": "Table type",
+    "standard": "Standard table",
+    "vip": "VIP table",
+    "family": "Family area",
+    "vipHint": "More private space with special service",
+    "notes": "Notes (occasion, allergies, special requests...)",
+    "submit": "Send reservation request",
+    "sending": "Sending...",
+    "callToReserve": "Call to reserve",
+    "required": "Please enter your name, phone, date and time.",
+    "sent": "Your request is ready. Send the message in WhatsApp so we can confirm your table.",
+    "hours": "Opening hours: daily 10:00 - 01:00",
+    "waTitle": "Table reservation request",
+    "orderTitle": "Order online",
+    "orderSubtitle": "Pick whichever way is easiest for you:",
+    "steps": {
+      "s1": "Choose your dishes from the menu",
+      "s2": "Add them to the cart and check out",
+      "s3": "Or order by WhatsApp, phone or the delivery apps"
+    },
+    "ways": {
+      "website": "Order on this website",
+      "websiteDesc": "Browse the menu and order directly",
+      "whatsapp": "Order on WhatsApp",
+      "whatsappDesc": "Send a message and we take your order",
+      "call": "Order by phone",
+      "callDesc": "Call the restaurant"
+    },
+    "appsTitle": "Delivery apps",
+    "open": "Open",
+    "visitTitle": "Visit the restaurant",
+    "directions": "Get directions on the map",
+    "seatsNote": "For groups of more than 20 guests, please call us."
+  },
+  "brand": { "tagline": "Best Iranian restaurant in Doha" },
+  "galleryPage": {
+    "title": "Restaurant Gallery",
+    "subtitle": "A real look inside Kabab Dagh Nan Dagh in Doha: the dining hall, VIP rooms, the open kitchen and Persian ice cream.",
+    "filters": { "all": "All", "vip": "VIP rooms", "hall": "Dining hall", "kitchen": "Kitchen", "dessert": "Desserts" },
+    "items": {
+      "dining-2": "Main dining hall of our Iranian restaurant in Doha",
+      "dining-1": "Dining hall with wooden tables",
+      "vip-1": "VIP room with traditional floor seating",
+      "vip-2": "Private VIP room for family and friends",
+      "vip-hall": "Large VIP hall for groups and gatherings",
+      "corridor": "Corridor to the VIP rooms",
+      "open-kitchen": "Open kitchen: fresh kebab cooked in front of you",
+      "kitchen-counter": "Glass kitchen and restaurant counter",
+      "dessert-1": "Persian ice cream and Faloodeh Shirazi",
+      "dessert-2": "Dessert corner with traditional ice cream"
+    },
+    "lightbox": { "close": "Close", "prev": "Previous", "next": "Next" },
+    "ctaTitle": "Reserve your VIP table",
+    "ctaText": "Private rooms with traditional seating for celebrations and get-togethers.",
+    "ctaButton": "Reservation & online order"
   }
 }

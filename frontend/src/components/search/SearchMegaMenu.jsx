@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import { FiSearch, FiX, FiPlus, FiClock, FiSliders, FiArrowUpRight, FiTrendingUp } from 'react-icons/fi';
-import { MdMenuBook, MdArticle, MdInfo, MdPhoneInTalk, MdWorkOutline, MdIcecream } from 'react-icons/md';
+import { MdMenuBook, MdArticle, MdInfo, MdPhoneInTalk, MdWorkOutline, MdIcecream, MdRestaurant, MdEventSeat, MdPhotoLibrary } from 'react-icons/md';
 import { useAllDishes } from '../../hooks/useAllDishes';
 import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../context/CartContext';
@@ -24,6 +24,9 @@ const MAX_SHOWN = 30;
 
 const PAGES = [
   { key: 'menu', icon: MdMenuBook, href: '/', words: ['menu', 'food', 'order', 'منو', 'غذا', 'سفارش', 'القائمة', 'قائمة', 'طعام', 'طلب'] },
+  { key: 'restaurant', icon: MdRestaurant, href: '/restaurant', words: ['restaurant', 'iranian restaurant', 'vip', 'atmosphere', 'رستوران', 'ایرانیان', 'ایرانیان رستورانت', 'مطعم', 'المطعم الايراني'] },
+  { key: 'reservation', icon: MdEventSeat, href: '/reservation', words: ['reservation', 'reserve', 'book', 'booking', 'table', 'vip', 'order online', 'delivery', 'talabat', 'snoonu', 'keeta', 'رزرو', 'رزرویشن', 'میز', 'سفارش آنلاین', 'دلیوری', 'طلبات', 'اسنونو', 'کیتا', 'حجز', 'طاولة', 'طلب', 'توصيل', 'سنونو', 'كيتا'] },
+  { key: 'gallery', icon: MdPhotoLibrary, href: '/gallery', words: ['gallery', 'photos', 'pictures', 'images', 'vip room', 'گالری', 'عکس', 'تصاویر', 'فضای رستوران', 'معرض', 'صور', 'غرفة'] },
   { key: 'articles', icon: MdArticle, href: '/articles', words: ['articles', 'blog', 'stories', 'recipes', 'مقاله', 'مقالات', 'مطالب', 'داستان', 'مطالب خواندنی', 'قصص', 'وصفات'] },
   { key: 'about', icon: MdInfo, href: '/about', words: ['about', 'about us', 'story', 'درباره', 'درباره ما', 'من نحن', 'عن المطعم'] },
   { key: 'contact', icon: MdPhoneInTalk, href: '/contact', words: ['contact', 'phone', 'call', 'address', 'location', 'map', 'hours', 'opening', 'directions', 'تماس', 'آدرس', 'تلفن', 'ساعت', 'موقعیت', 'نقشه', 'اتصل', 'عنوان', 'موقع', 'هاتف', 'ساعات', 'خريطة'] },
@@ -179,7 +182,7 @@ export default function SearchMegaMenu({ open, onClose }) {
   // ---- look ----
   const panelBg = isDark ? 'bg-[#1C1C1C] border-[#FFD700]/25' : 'bg-[#FFF8F0] border-[#D32F2F]/20';
   const text = isDark ? 'text-[#F7F0E6]' : 'text-[#1A1A1A]';
-  const muted = isDark ? 'text-gray-400' : 'text-[#666666]';
+  const muted = isDark ? 'text-gray-300' : 'text-[#3A3A3A]';
   const accent = isDark ? 'text-[#FFD700]' : 'text-[#D32F2F]';
   const accentBg = isDark ? 'bg-[#FFD700] text-black' : 'bg-[#D32F2F] text-white';
   const chip = isDark ? 'bg-white/5 hover:bg-white/10 text-gray-200 border-white/10' : 'bg-white hover:bg-gray-50 text-gray-700 border-[#E8DDD0]';
@@ -447,13 +450,13 @@ export default function SearchMegaMenu({ open, onClose }) {
                         {filtersActive && <button type="button" onClick={resetFilters} className={`mt-3 px-4 py-2 rounded-xl text-sm font-bold ${accentBg}`}>{t('searchPro.reset')}</button>}
                       </div>
                     ) : (
-                      <ul className="grid gap-2 lg:grid-cols-2">
+                      <ul className="grid gap-2 grid-cols-[minmax(0,1fr)] lg:grid-cols-2">
                         {shown.map(({ dish }, i) => {
                           const name = dish.name?.[lang] || dish.name?.en || '';
                           const others = otherNames(dish);
                           const isActive = i === active;
                           return (
-                            <li key={dish._id} data-idx={i} role="option" aria-selected={isActive}>
+                            <li key={dish._id} data-idx={i} role="option" aria-selected={isActive} className="min-w-0">
                               <div
                                 onClick={() => openDish(dish)}
                                 onMouseEnter={() => setActive(i)}
@@ -470,17 +473,17 @@ export default function SearchMegaMenu({ open, onClose }) {
                                   className="w-[60px] h-[60px] rounded-xl object-cover shrink-0 bg-black/10"
                                 />
                                 <div className="flex-1 min-w-0">
-                                  <p className={`font-bold text-sm leading-snug truncate ${text}`}>
+                                  <p className={`font-extrabold text-base leading-snug truncate ${text}`}>
                                     <Marked text={name} alts={alts} markClass={markClass} />
                                   </p>
-                                  {others && <p className={`text-[11px] truncate ${muted}`}>{others}</p>}
+                                  {others && <p className={`text-xs font-semibold truncate ${muted}`}>{others}</p>}
                                   <div className="flex items-center gap-2 mt-0.5">
                                     <span className={`text-[10px] px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-gray-300' : 'bg-black/5 text-gray-600'}`}>{catLabel(dish.category)}</span>
                                     {BEST_CODES.includes(dish.code) && <span className="text-[10px]" title={t('menu.bestSellers')}>🍴</span>}
                                   </div>
                                 </div>
                                 <div className="shrink-0 flex flex-col items-end gap-1.5">
-                                  <span className={`text-sm font-bold tabular-nums ${accent}`}>{dish.price} QR</span>
+                                  <span className={`text-base font-black tabular-nums ${accent}`}>{dish.price} QR</span>
                                   <button
                                     type="button"
                                     aria-label={t('menu.addToCart')}

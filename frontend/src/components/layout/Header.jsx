@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GiHamburgerMenu } from 'react-icons/gi';
-import { MdSearch } from 'react-icons/md';
+import { MdSearch, MdRestaurantMenu } from 'react-icons/md';
 
 import MobileNav from './MobileNav';
 import AuthModal from '../ui/AuthModal';
@@ -45,6 +45,7 @@ export default function Header() {
   const iconBtn = isDark
     ? 'text-white hover:text-[#F4B41A] hover:bg-white/10'
     : 'text-[#1A1A1A] hover:text-[#D32F2F] hover:bg-black/5';
+  const menuBtn = isDark ? 'bg-[#FFD700] text-black' : 'bg-[#D32F2F] text-white';
   const searchPill = isDark
     ? 'bg-white/5 border-white/10 text-gray-300 hover:border-[#F4B41A]/50'
     : 'bg-white border-[#E8DDD0] text-gray-600 hover:border-[#D32F2F]/40';
@@ -55,22 +56,23 @@ export default function Header() {
         className={`sticky top-0 z-40 ${barClasses} backdrop-blur-md border-b shadow-lg transition-colors duration-300`}
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2">
           <Link to="/" onClick={onLogoClick} className="flex items-center gap-2 min-w-0 shrink group" aria-label={t('restaurant.name')}>
             <img
               src={logoSrc}
               alt=""
-              className="h-9 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
+              className="h-9 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
               loading="eager"
               width="200"
               height="129"
             />
-            <span className={`text-sm md:text-lg font-bold ${brandColor} truncate hidden sm:inline`}>
-              {t('restaurant.name')}
+            <span className="min-w-0 leading-tight">
+              <span className={`block text-[13.5px] sm:text-lg md:text-xl font-black leading-[1.15] ${brandColor} line-clamp-2 sm:line-clamp-1`}>{t('restaurant.name')}</span>
+              <span className={`hidden sm:block text-xs font-bold truncate ${isDark ? 'text-gray-200' : 'text-[#3A3A3A]'}`}>{t('brand.tagline')}</span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {/* search: a wide pill on tablets/desktop, an icon on phones */}
             <button
               type="button"
@@ -87,23 +89,37 @@ export default function Header() {
               onClick={() => setSearchOpen((v) => !v)}
               aria-label={t('searchPro.button')}
               aria-expanded={searchOpen}
-              className={`md:hidden p-2.5 rounded-xl transition-colors ${iconBtn}`}
+              className={`md:hidden p-2 rounded-xl transition-colors ${iconBtn}`}
             >
               <MdSearch size={24} />
             </button>
+
+            <Link
+              to="/"
+              onClick={onLogoClick}
+              className={`flex items-center gap-1 h-9 px-2.5 sm:h-10 sm:px-3.5 rounded-full text-[13px] sm:text-sm font-black transition-transform hover:scale-105 ${menuBtn}`}
+            >
+              <MdRestaurantMenu size={19} />
+              <span>{t('nav.menu')}</span>
+            </Link>
 
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label={t('bottomBar.openMenu')}
               aria-expanded={menuOpen}
-              className={`p-2.5 rounded-xl transition-colors ${iconBtn}`}
+              className={`p-2 rounded-xl transition-colors ${iconBtn}`}
             >
               <GiHamburgerMenu size={24} />
             </button>
           </div>
         </div>
       </header>
+
+      {/* slogan: phones get a slim line under the logo bar */}
+      <p className={`sm:hidden text-center text-[13px] font-extrabold py-1.5 px-3 border-b ${isDark ? 'bg-[#2A2A2A] text-[#FFD700] border-white/10' : 'bg-[#FDECEA] text-[#B71C1C] border-[#D32F2F]/15'}`}>
+        ★ {t('brand.tagline')} ★
+      </p>
 
       <SearchMegaMenu open={searchOpen} onClose={closeSearch} />
       <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} onOpenAuth={() => { setMenuOpen(false); setIsAuthOpen(true); }} />

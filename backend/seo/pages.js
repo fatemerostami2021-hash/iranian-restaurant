@@ -12,6 +12,21 @@ export const PAGES = {
     description:
       'See the full Kabab Dagh Nan Dagh menu in Doha: Iranian kebabs, breakfast, combos, appetizers, drinks and Persian desserts. Order online.',
   },
+  '/restaurant': {
+    title: 'Iranian Restaurant in Doha | Kabab Dagh Nan Dagh',
+    description:
+      'Meet Kabab Dagh Nan Dagh, the Iranian restaurant on Salwa Road in Doha, Qatar: authentic kebab, fresh nan, VIP dining, Persian desserts and a warm atmosphere.',
+  },
+  '/reservation': {
+    title: 'Table Reservation & Online Order | Kabab Dagh Nan Dagh Doha',
+    description:
+      'Reserve a table or a VIP table at Kabab Dagh Nan Dagh in Doha, or order online: our website, WhatsApp, phone, Snoonu, Talabat and Keeta.',
+  },
+  '/gallery': {
+    title: 'Restaurant Gallery | Kabab Dagh Nan Dagh Doha',
+    description:
+      'Photos of Kabab Dagh Nan Dagh in Doha: the dining hall, VIP rooms with traditional seating, the open kitchen and Persian ice cream.',
+  },
   '/articles': {
     title: 'Articles & Stories | Kabab Dagh Nan Dagh Doha',
     description:

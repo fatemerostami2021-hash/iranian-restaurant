@@ -10,12 +10,13 @@ import Layout from './components/layout/Layout';
 import ScrollToTop from './components/ScrollToTop';
 import RouteSeo from './components/RouteSeo';
 import MenuHome from './pages/MenuHome';
-import { Helmet } from 'react-helmet-async';
 
 // Every page except the menu home is its own chunk, so the first page does not download
 // Checkout / Profile / Admin code it never uses.
-// The old landing page (hero, gallery, FAQ ...) is kept, but only at /home and hidden from Google.
+// The old landing page (hero, 3D, gallery, FAQ ...) lives on as the "Iranian Restaurant" page.
 const Home = lazy(() => import('./pages/Home'));
+const Reservation = lazy(() => import('./pages/Reservation'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 const Menu = lazy(() => import('./pages/Menu'));
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const Articles = lazy(() => import('./pages/Articles'));
@@ -71,10 +72,10 @@ function App() {
         <Routes>
           {/* ===== مسیرهای عمومی ===== */}
           <Route path="/" element={<Layout><MenuHome /></Layout>} />
-          <Route
-            path="/home"
-            element={page(<><Helmet><meta name="robots" content="noindex, follow" /></Helmet><Home /></>)}
-          />
+          <Route path="/restaurant" element={page(<Home />)} />
+          <Route path="/home" element={<Navigate to="/restaurant" replace />} />
+          <Route path="/reservation" element={page(<Reservation />)} />
+          <Route path="/gallery" element={page(<Gallery />)} />
           <Route path="/menu" element={page(<Menu />)} />
           <Route path="/menu/category/:categoryKey" element={page(<CategoryPage />)} />
           <Route path="/articles" element={page(<Articles />)} />

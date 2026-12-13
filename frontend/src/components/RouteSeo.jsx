@@ -9,7 +9,7 @@ const LOCALE = { en: 'en_US', fa: 'fa_IR', ar: 'ar_AR' };
 
 // Public pages that get a self-referencing canonical.
 // Checkout, profile, admin and unknown URLs get none.
-const PUBLIC_PATH = /^\/(menu(\/category\/[^/]+)?|articles(\/[^/]+)?|about|contact|careers)?$/;
+const PUBLIC_PATH = /^\/(menu(\/category\/[^/]+)?|articles(\/[^/]+)?|restaurant|reservation|gallery|about|contact|careers)?$/;
 
 // Default title/description per page. A page that renders its own <Helmet>
 // (ArticleDetail, DessertArticle) overrides these because it is deeper in the tree.
@@ -41,6 +41,48 @@ const PAGES = {
     ar: {
       t: 'القائمة | كباب إيراني وفطور ووجبات كومبو في الدوحة | كباب داغ نان داغ',
       d: 'قائمة كباب داغ نان داغ الكاملة في الدوحة: كباب إيراني، فطور، وجبات كومبو، مقبلات، مشروبات وحلويات فارسية. اطلب أونلاين.',
+    },
+  },
+  '/restaurant': {
+    en: {
+      t: 'Iranian Restaurant in Doha | Kabab Dagh Nan Dagh',
+      d: 'Meet Kabab Dagh Nan Dagh, the Iranian restaurant on Salwa Road in Doha, Qatar: authentic kebab, fresh nan, VIP dining, Persian desserts and a warm atmosphere.',
+    },
+    fa: {
+      t: 'ایرانیان رستورانت | رستوران ایرانی در دوحه | کباب داغ نان داغ',
+      d: 'با رستوران ایرانی کباب داغ نان داغ در خیابان سلوا دوحه قطر آشنا شوید: کباب اصیل، نان داغ تازه، فضای VIP، دسرهای ایرانی و فضایی گرم و دوستانه.',
+    },
+    ar: {
+      t: 'المطعم الإيراني في الدوحة | كباب داغ نان داغ',
+      d: 'تعرّف على مطعم كباب داغ نان داغ الإيراني في شارع سلوى بالدوحة، قطر: كباب أصيل وخبز طازج وجلسات VIP وحلويات فارسية وأجواء دافئة.',
+    },
+  },
+  '/reservation': {
+    en: {
+      t: 'Table Reservation & Online Order | Kabab Dagh Nan Dagh Doha',
+      d: 'Reserve a table or a VIP table at Kabab Dagh Nan Dagh in Doha, or order online: our website, WhatsApp, phone, Snoonu, Talabat and Keeta.',
+    },
+    fa: {
+      t: 'رزرو میز و سفارش آنلاین | کباب داغ نان داغ دوحه',
+      d: 'میز عادی یا VIP را در کباب داغ نان داغ دوحه رزرو کنید، یا آنلاین سفارش دهید: وب‌سایت، واتساپ، تماس، اسنونو، طلبات و کیتا.',
+    },
+    ar: {
+      t: 'حجز طاولة وطلب أونلاين | كباب داغ نان داغ الدوحة',
+      d: 'احجز طاولة عادية أو VIP في كباب داغ نان داغ بالدوحة، أو اطلب أونلاين: موقعنا وواتساب والهاتف وسنونو وطلبات وكيتا.',
+    },
+  },
+  '/gallery': {
+    en: {
+      t: 'Restaurant Gallery | Kabab Dagh Nan Dagh Doha',
+      d: 'Photos of Kabab Dagh Nan Dagh in Doha: the dining hall, VIP rooms with traditional seating, the open kitchen and Persian ice cream.',
+    },
+    fa: {
+      t: 'گالری رستوران | کباب داغ نان داغ دوحه',
+      d: 'عکس‌های واقعی رستوران ایرانی کباب داغ نان داغ در دوحه: سالن غذاخوری، اتاق‌های VIP، آشپزخانه‌ی باز و بستنی سنتی.',
+    },
+    ar: {
+      t: 'معرض المطعم | كباب داغ نان داغ الدوحة',
+      d: 'صور حقيقية لمطعم كباب داغ نان داغ في الدوحة: صالة الطعام وغرف VIP والمطبخ المفتوح والبوظة الفارسية.',
     },
   },
   '/articles': {
@@ -126,8 +168,6 @@ export default function RouteSeo() {
       <meta property="og:image" content={OG_IMAGE} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:domain" content="kababdagh.com" />
-      <meta name="twitter:site" content="@kabab.dagh.nan.dagh" />
-      <meta name="twitter:creator" content="@kabab.dagh.nan.dagh" />
       <meta name="twitter:image" content={OG_IMAGE} />
       <meta name="twitter:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />
       {page && <title>{page.t}</title>}

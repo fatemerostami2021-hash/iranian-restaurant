@@ -9,11 +9,13 @@ import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../context/CartContext';
 import CartDrawer from '../ui/CartDrawer';
 import SupportButton from './SupportButton';
+import FlagIcon from './FlagIcon';
 
+// Qatar flag = Arabic, UK flag = English, Iran flag = Persian
 const LANGUAGES = [
-  { code: 'ar', label: 'العربية', flag: '🇶🇦' },
-  { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'fa', label: 'فارسی', flag: '🇮🇷' },
+  { code: 'ar', label: 'العربية' },
+  { code: 'en', label: 'English' },
+  { code: 'fa', label: 'فارسی' },
 ];
 
 export default function BottomBar() {
@@ -38,23 +40,27 @@ export default function BottomBar() {
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         <div className="max-w-3xl mx-auto h-16 px-3 sm:px-6 flex items-center justify-between gap-2">
-          {/* language: the 3 flags are always visible, one tap to switch */}
+          {/* language: the 3 flags are always visible; the selected one also shows its name */}
           <div role="group" aria-label={t('floatingBar.language')} className={`flex items-center gap-0.5 p-1 rounded-full ${segBg}`}>
-            {LANGUAGES.map(({ code, label, flag }) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => i18n.changeLanguage(code)}
-                aria-label={label}
-                aria-pressed={current === code}
-                title={label}
-                className={`w-10 h-9 rounded-full text-xl leading-none flex items-center justify-center transition-all ${
-                  current === code ? activeLang : 'opacity-60 hover:opacity-100'
-                }`}
-              >
-                <span aria-hidden="true">{flag}</span>
-              </button>
-            ))}
+            {LANGUAGES.map(({ code, label }) => {
+              const selected = current === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => i18n.changeLanguage(code)}
+                  aria-label={label}
+                  aria-pressed={selected}
+                  title={label}
+                  className={`h-9 rounded-full flex items-center justify-center gap-1.5 transition-all ${
+                    selected ? `ps-2 pe-3 ${activeLang}` : 'w-10 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <FlagIcon code={code} className="w-[26px] h-[18px]" />
+                  {selected && <span className={`text-xs font-bold whitespace-nowrap ${isDark ? 'text-white' : 'text-[#1A1A1A]'}`}>{label}</span>}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-3">

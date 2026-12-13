@@ -4,7 +4,8 @@ import { esc, stripTags, clip } from './render.js';
 
 const nav = () => `
 <nav aria-label="Main">
-  <a href="/">Home</a> <a href="/menu">Menu</a> <a href="/articles">Articles</a>
+  <a href="/">Menu</a> <a href="/restaurant">Iranian Restaurant</a> <a href="/reservation">Reservation &amp; online order</a> <a href="/gallery">Restaurant gallery</a>
+  <a href="/articles">Articles</a>
   <a href="/articles/${DESSERT_ARTICLE_SLUG}">Persian ice cream in Qatar</a>
   <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/careers">Careers</a>
 </nav>`;
@@ -66,6 +67,55 @@ Order online or through <a href="${SITE.talabatUrl}">Talabat</a>.</p>
 ${sections || '<p><a href="/menu">See the full menu</a>.</p>'}
 ${articles.length ? `<h2>Latest articles</h2><ul>${articles.slice(0, 6).map((a) => `<li><a href="/articles/${esc(a.slug)}">${esc(enTitle(a))}</a></li>`).join('')}</ul>` : ''}
 <p><a href="/articles/${DESSERT_ARTICLE_SLUG}">Best ice cream in Qatar: Bastani Sonnati &amp; Faloodeh Shirazi</a></p>
+${visit()}
+${nav()}`;
+}
+
+export function restaurantSnapshot({ articles = [] } = {}) {
+  return `
+<h1>Iranian Restaurant in Doha - Kabab Dagh Nan Dagh</h1>
+<p>Kabab Dagh Nan Dagh is an Iranian (Persian) restaurant on Salwa Road in Doha, Qatar. We grill authentic Iranian kebab
+over charcoal, bake fresh nan and serve breakfast, combo trays, appetizers, drinks and Persian desserts such as
+bastani sonnati (saffron ice cream) and Faloodeh Shirazi.</p>
+<p>We also offer VIP dining for families and groups. <a href="/reservation">Reserve a table</a> or
+<a href="/">browse the menu</a>.</p>
+${articles.length ? `<h2>Latest articles</h2><ul>${articles.slice(0, 6).map((a) => `<li><a href="/articles/${esc(a.slug)}">${esc(enTitle(a))}</a></li>`).join('')}</ul>` : ''}
+${visit()}
+${nav()}`;
+}
+
+export function gallerySnapshot() {
+  const photos = [
+    ['dining-2', 'Main dining hall of our Iranian restaurant in Doha'],
+    ['vip-1', 'VIP room with traditional floor seating'],
+    ['open-kitchen', 'Open kitchen: fresh kebab cooked in front of you'],
+    ['dessert-1', 'Persian ice cream and Faloodeh Shirazi'],
+    ['vip-hall', 'Large VIP hall for groups and gatherings'],
+    ['dining-1', 'Dining hall with wooden tables'],
+    ['vip-2', 'Private VIP room for family and friends'],
+    ['kitchen-counter', 'Glass kitchen and restaurant counter'],
+    ['dessert-2', 'Dessert corner with traditional ice cream'],
+  ];
+  return `
+<h1>Restaurant Gallery - Kabab Dagh Nan Dagh, Doha</h1>
+<p>Real photos of our Iranian restaurant on Salwa Road in Doha: the dining hall, VIP rooms with traditional floor seating,
+the open kitchen and our Persian ice cream counter. <a href="/reservation">Reserve a table or a VIP room</a>.</p>
+<ul>${photos.map(([id, alt]) => `<li><img src="/images/gallery/restaurant/${id}-720.webp" alt="${esc(alt)}" width="720" height="1280"></li>`).join('')}</ul>
+${visit()}
+${nav()}`;
+}
+
+export function reservationSnapshot() {
+  return `
+<h1>Table Reservation &amp; Online Order - Kabab Dagh Nan Dagh, Doha</h1>
+<p>Reserve a standard or VIP table at Kabab Dagh Nan Dagh on Salwa Road, Doha. Send your reservation request on this
+page and it reaches us on WhatsApp, or call <a href="${SITE.phoneHref}">${esc(SITE.phone)}</a>. Opening hours: ${esc(SITE.hours)}.</p>
+<h2>How to order online</h2>
+<ul>
+  <li>On this website: open the <a href="/">menu</a>, add dishes to the cart and check out.</li>
+  <li>By WhatsApp or phone: ${esc(SITE.phone)}.</li>
+  <li>Through delivery apps: Snoonu, <a href="${SITE.talabatUrl}">Talabat</a> and Keeta.</li>
+</ul>
 ${visit()}
 ${nav()}`;
 }
