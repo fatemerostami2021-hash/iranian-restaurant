@@ -14,6 +14,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../context/CartContext';
 import { getDishImageUrl, PLACEHOLDER_IMAGE } from '../../services/dishService';
 import { getLocalDesserts } from '../../data/dessertsContent';
+import PriceTag from '../menu/PriceTag';
 import { buildIndex, searchDishes, matchesKeywords, highlightParts } from '../../lib/search';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
@@ -483,7 +484,7 @@ export default function SearchMegaMenu({ open, onClose }) {
                                   </div>
                                 </div>
                                 <div className="shrink-0 flex flex-col items-end gap-1.5">
-                                  <span className={`text-base font-black tabular-nums ${accent}`}>{dish.price} QR</span>
+                                  <PriceTag dish={dish} isDark={isDark} priceClass="text-base tabular-nums" oldClass="text-xs tabular-nums" />
                                   <button
                                     type="button"
                                     aria-label={t('menu.addToCart')}

@@ -83,8 +83,30 @@ export const createDish = async (req, res) => {
 
 export const updateDish = async (req, res) => {
   try {
-    const dish = await Dish.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!dish) return res.status(404).json({ error: 'Dish not found' });
+    const current = await Dish.findById(req.params.id);
+    if (!current) return res.status(404).json({ error: 'Dish not found' });
+
+    // oldPrice / priceChangedAt are managed by the server only (never trusted from the client)
+    const { oldPrice: _ignoredOld, priceChangedAt: _ignoredAt, clearOldPrice, ...update } = req.body;
+
+    const nextPrice = update.price === undefined || update.price === '' ? undefined : Number(update.price);
+    if (nextPrice !== undefined && Number.isNaN(nextPrice)) {
+      return res.status(400).json({ message: 'قیمت نامعتبر است' });
+    }
+
+    if (nextPrice !== undefined && typeof current.price === 'number' && nextPrice !== current.price) {
+      // the price changed: keep the previous price (it is shown with a red line through it)
+      update.oldPrice = current.price;
+      update.priceChangedAt = new Date();
+    }
+    if (clearOldPrice === true || clearOldPrice === 'true') {
+      update.oldPrice = null;
+      update.priceChangedAt = null;
+    }
+    if (nextPrice !== undefined) update.price = nextPrice;
+    update.updatedAt = new Date();
+
+    const dish = await Dish.findByIdAndUpdate(req.params.id, { $set: update }, { new: true });
     res.status(200).json(dish);
   } catch (error) {
     console.error('Error in updateDish:', error);

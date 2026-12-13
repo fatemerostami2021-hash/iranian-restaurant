@@ -48,7 +48,8 @@ function DishForm({ dish, onSave, onCancel, isEditing }) {
     description: { fa: '', en: '', ar: '' },
     inStock: true,
     images: [],
-    video: null
+    video: null,
+    clearOldPrice: false
   });
   const [previewImages, setPreviewImages] = useState([]);
   const [previewVideo, setPreviewVideo] = useState(null);
@@ -68,7 +69,8 @@ function DishForm({ dish, onSave, onCancel, isEditing }) {
         description: dish.description || { fa: '', en: '', ar: '' },
         inStock: dish.inStock !== undefined ? dish.inStock : true,
         images: dish.images || [],
-        video: dish.video || null
+        video: dish.video || null,
+        clearOldPrice: false
       });
       setPreviewImages(dish.images || []);
       setPreviewVideo(dish.video || null);
@@ -255,6 +257,21 @@ function DishForm({ dish, onSave, onCancel, isEditing }) {
                 required
                 min="0"
               />
+              {isEditing && dish && Number(formData.price) !== Number(dish.price) && formData.price !== '' && (
+                <p className="mt-1.5 text-xs text-yellow-300">
+                  قیمت قبلی (<span className="line-through decoration-red-500 decoration-2">{dish.price} QR</span>) در سایت با خط قرمز نمایش داده می‌شود و قیمت جدید کنار آن می‌آید.
+                </p>
+              )}
+              {isEditing && dish && typeof dish.oldPrice === 'number' && dish.oldPrice !== dish.price && Number(formData.price) === Number(dish.price) && (
+                <label className="mt-1.5 flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.clearOldPrice}
+                    onChange={(e) => setFormData(prev => ({ ...prev, clearOldPrice: e.target.checked }))}
+                  />
+                  حذف قیمت قبلی خط‌خورده (<span className="line-through decoration-red-500 decoration-2">{dish.oldPrice} QR</span>) از سایت
+                </label>
+              )}
             </div>
           </div>
 
@@ -502,6 +519,19 @@ export default function MenuManagement() {
     }
   };
 
+  // قیمت قبلی خط‌خورده را از نمایش سایت برمی‌دارد (قیمت فعلی دست نمی‌خورد)
+  const handleClearOldPrice = async (id) => {
+    if (!window.confirm('قیمت قبلی خط‌خورده از سایت حذف شود؟')) return;
+    try {
+      await axios.put(`/api/admin/dishes/${id}`, { clearOldPrice: true }, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      fetchDishes();
+    } catch (err) {
+      alert('خطا در حذف قیمت قبلی');
+    }
+  };
+
   const handleDelete = async (id) => {
     if (!window.confirm('آیا از حذف این غذا مطمئن هستید؟')) return;
     try {
@@ -641,7 +671,21 @@ export default function MenuManagement() {
                     <td className="p-3 font-mono text-sm text-[#FFD700]">{dish.code}</td>
                     <td className="p-3">{dish.name.fa || '-'}</td>
                     <td className="p-3 text-gray-400">{dish.name.en || '-'}</td>
-                    <td className="p-3 font-bold text-[#FFD700]">{dish.price} QR</td>
+                    <td className="p-3 font-bold text-[#FFD700] whitespace-nowrap">
+                      {typeof dish.oldPrice === 'number' && dish.oldPrice !== dish.price && (
+                        <div className="text-sm font-bold text-gray-300 line-through decoration-red-500 decoration-2">{dish.oldPrice} QR</div>
+                      )}
+                      <div>{dish.price} QR</div>
+                      {typeof dish.oldPrice === 'number' && dish.oldPrice !== dish.price && (
+                        <button
+                          type="button"
+                          onClick={() => handleClearOldPrice(dish._id)}
+                          className="mt-0.5 text-[11px] font-normal text-gray-400 underline hover:text-red-400"
+                        >
+                          حذف قیمت قبلی
+                        </button>
+                      )}
+                    </td>
                     <td className="p-3">
                       <span className="px-2 py-1 bg-gray-700 rounded-full text-xs">
                         {dish.category}

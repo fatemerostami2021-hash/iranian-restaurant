@@ -726,5 +726,6 @@
     "ctaTitle": "Reserve your VIP table",
     "ctaText": "Private rooms with traditional seating for celebrations and get-togethers.",
     "ctaButton": "Reservation & online order"
-  }
+  },
+  "priceTag": { "previous": "Previous price", "now": "Current price" }
 }

@@ -22,6 +22,9 @@ const dishSchema = new mongoose.Schema({
     required: true
   },
   price: Number,
+  // قیمت قبلی: وقتی قیمت عوض می‌شود، قیمت قدیمی اینجا می‌ماند و در سایت خط‌خورده نشان داده می‌شود
+  oldPrice: { type: Number, default: null },
+  priceChangedAt: { type: Date, default: null },
   unit: String,
   weight: String,
   description: {

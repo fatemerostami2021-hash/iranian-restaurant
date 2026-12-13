@@ -152,6 +152,9 @@ export default function QuickViewModal({ dish, onClose }) {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="absolute bottom-4 left-4 bg-[#FFD700] text-[#1A1A1A] font-black text-2xl px-5 py-2.5 rounded-full shadow-2xl shadow-[#FFD700]/40 z-10"
             >
+              {typeof dish.oldPrice === 'number' && dish.oldPrice !== dish.price && (
+                <del className="me-3 text-lg font-bold opacity-80 line-through decoration-red-600 decoration-[3px]">{dish.oldPrice} QR</del>
+              )}
               {dish.price} QR
             </motion.div>
 

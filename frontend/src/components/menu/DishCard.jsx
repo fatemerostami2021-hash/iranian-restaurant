@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { getDishImageUrl, PLACEHOLDER_IMAGE, cfImage } from '../../services/dishService';
 import { useCart } from '../../context/CartContext';
 import { useTheme } from '../../context/ThemeContext';
+import PriceTag from './PriceTag';
 
 export default function DishCard({ dish, highlight, onQuickView, priority = false, index = 0 }) {
   const reduce = useReducedMotion();
@@ -25,7 +26,6 @@ export default function DishCard({ dish, highlight, onQuickView, priority = fals
   // description under the dish name: strong dark text on light, bright red on dark
   const descColor = isDark ? 'text-[#FF6B6B]' : 'text-[#2B2B2B]';
   const borderClass = isDark ? 'border-[#3E2723]' : 'border-[#E8DDD0]';
-  const priceColor = isDark ? 'text-[#FFD700]' : 'text-[#C62828]';
   const highlightClass = isDark 
     ? 'ring-2 ring-[#FFD700] shadow-lg shadow-[#FFD700]/30 scale-[1.02] border-[#FFD700]' 
     : 'ring-2 ring-[#D32F2F] shadow-lg shadow-[#D32F2F]/30 scale-[1.02] border-[#D32F2F]';
@@ -85,9 +85,7 @@ export default function DishCard({ dish, highlight, onQuickView, priority = fals
           <h3 className={`font-extrabold ${textColor} text-[17px] sm:text-base leading-tight line-clamp-2`}>
             {name}
           </h3>
-          <span className={`shrink-0 font-black text-lg sm:text-base ${priceColor}`}>
-            {dish.price} QR
-          </span>
+          <PriceTag dish={dish} isDark={isDark} className="shrink-0" priceClass="text-lg sm:text-base" oldClass="text-sm" />
         </div>
 
         {description && (
