@@ -315,7 +315,7 @@ export default function Menu() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-0 right-0 mx-auto z-40 w-[98%] max-w-4xl rounded-2xl shadow-2xl border overflow-hidden ${
+            className={`fixed bottom-[calc(var(--bottom-bar-h)+0.75rem)] left-0 right-0 mx-auto z-40 w-[98%] max-w-4xl rounded-2xl shadow-2xl border overflow-hidden ${
               isDark ? 'bg-[#1C1C1C] border-[#FFD700]/30' : 'bg-white border-[#D32F2F]/20'
             }`}
           >

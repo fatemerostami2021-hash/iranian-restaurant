@@ -31,25 +31,12 @@ const fmtDate = (d) => {
 const enTitle = (a) => a?.title?.en || a?.title?.fa || a?.slug || '';
 const enExcerpt = (a) => a?.excerpt?.en || clip(stripTags(a?.content?.en || ''), 200);
 
-export function homeSnapshot({ articles = [], dishes = [] }) {
-  const names = dishes.slice(0, 10).map((d) => d?.name?.en).filter(Boolean);
-  return `
-<h1>Kabab Dagh Nan Dagh - Iranian Restaurant in Doha, Qatar</h1>
-<p>Kabab Dagh Nan Dagh is an Iranian (Persian) restaurant on Salwa Road in Doha, Qatar.
-The menu covers Iranian kebabs, breakfast, combo meals, appetizers and drinks, plus Persian desserts such as
-traditional Persian ice cream (bastani sonnati) and Faloodeh Shirazi.</p>
-${names.length ? `<h2>From the menu</h2><p>${names.map(esc).join(', ')}. <a href="/menu">See the full menu</a>.</p>` : '<p><a href="/menu">See the full menu</a>.</p>'}
-${articles.length ? `<h2>Latest articles</h2><ul>${articles.slice(0, 6).map((a) => `<li><a href="/articles/${esc(a.slug)}">${esc(enTitle(a))}</a></li>`).join('')}</ul>` : ''}
-<p><a href="/articles/${DESSERT_ARTICLE_SLUG}">Best ice cream in Qatar: Bastani Sonnati &amp; Faloodeh Shirazi</a></p>
-${visit()}
-${nav()}`;
-}
-
-export function menuSnapshot(dishes = []) {
+// The menu grouped by category (used by the home page and the /menu page snapshots).
+function menuSections(dishes = []) {
   const groups = {};
   for (const d of dishes) (groups[d.category] ||= []).push(d);
   const order = Object.keys(CATEGORY_LABELS);
-  const sections = order
+  return order
     .filter((k) => groups[k]?.length)
     .map((k) => {
       const items = groups[k]
@@ -64,6 +51,27 @@ export function menuSnapshot(dishes = []) {
       return `<section><h2>${esc(CATEGORY_LABELS[k])}</h2><ul>${items}</ul></section>`;
     })
     .join('');
+}
+
+// "/" is the menu page now (the site opens straight on the menu), so the crawler version
+// of the home page lists the whole menu, grouped by category.
+export function homeSnapshot({ articles = [], dishes = [] }) {
+  const sections = menuSections(dishes);
+  return `
+<h1>Kabab Dagh Nan Dagh - Iranian Restaurant in Doha, Qatar</h1>
+<p>Kabab Dagh Nan Dagh is an Iranian (Persian) restaurant on Salwa Road in Doha, Qatar.
+The menu covers Iranian kebabs, breakfast, combo meals, appetizers and drinks, plus Persian desserts such as
+traditional Persian ice cream (bastani sonnati) and Faloodeh Shirazi. Prices are in Qatari riyals (QAR).
+Order online or through <a href="${SITE.talabatUrl}">Talabat</a>.</p>
+${sections || '<p><a href="/menu">See the full menu</a>.</p>'}
+${articles.length ? `<h2>Latest articles</h2><ul>${articles.slice(0, 6).map((a) => `<li><a href="/articles/${esc(a.slug)}">${esc(enTitle(a))}</a></li>`).join('')}</ul>` : ''}
+<p><a href="/articles/${DESSERT_ARTICLE_SLUG}">Best ice cream in Qatar: Bastani Sonnati &amp; Faloodeh Shirazi</a></p>
+${visit()}
+${nav()}`;
+}
+
+export function menuSnapshot(dishes = []) {
+  const sections = menuSections(dishes);
   return `
 <h1>Menu - Kabab Dagh Nan Dagh, Doha</h1>
 <p>Iranian kebabs, breakfast, combo meals, appetizers, drinks and Persian desserts. Prices in Qatari riyals (QAR).

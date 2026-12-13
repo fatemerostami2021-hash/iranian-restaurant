@@ -615,5 +615,42 @@
     "welcomeBack": "أهلاً بعودتك!",
     "online": "متصل"
   },
-  "loading": "جاري التحميل..."
+  "loading": "جاري التحميل...",
+  "searchPro": {
+    "button": "بحث",
+    "placeholder": "ابحث عن الأطباق والفئات والصفحات والمقالات...",
+    "close": "إغلاق",
+    "clear": "مسح",
+    "filters": "التصفية",
+    "category": "الفئة",
+    "maxPrice": "أعلى سعر",
+    "any": "الكل",
+    "sortBy": "الترتيب",
+    "sort": { "relevance": "الأكثر صلة", "priceLow": "الأرخص", "priceHigh": "الأغلى" },
+    "reset": "مسح التصفية",
+    "dishes": "الأطباق",
+    "count": "{{count}} نتيجة",
+    "pagesAndArticles": "الصفحات والمقالات",
+    "pages": {
+      "menu": "القائمة",
+      "articles": "مقالات",
+      "about": "من نحن",
+      "contact": "اتصل بنا والموقع",
+      "careers": "وظائف",
+      "dessertArticle": "البوظة والفالوده الإيرانية في قطر"
+    },
+    "noResults": "لم نجد شيئًا",
+    "tryAnother": "جرّب كلمة أخرى أو امسح التصفية.",
+    "suggestionsTitle": "جرّب البحث عن",
+    "suggestions": ["كباب", "جوجة", "أرز", "مشروبات", "بوظة", "فطور"],
+    "recent": "عمليات البحث الأخيرة",
+    "clearRecent": "مسح",
+    "seeAll": "عرض الكل في القائمة الكاملة",
+    "refine": "{{count}} نتيجة أخرى، حدّد بحثك أكثر.",
+    "hint": "↑↓ تنقّل • Enter فتح • Esc إغلاق"
+  },
+  "bottomBar": {
+    "openMenu": "فتح القائمة",
+    "account": "حسابي"
+  }
 }

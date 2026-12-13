@@ -760,7 +760,7 @@ export default function ArticleDetail() {
       {/* Back to Top */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`fixed bottom-6 ${isRtl ? 'left-6' : 'right-6'} z-40 w-11 h-11 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 ${
+        className={`fixed bottom-[calc(var(--bottom-bar-h)+1rem)] ${isRtl ? 'left-6' : 'right-6'} z-40 w-11 h-11 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 ${
           showBackTop ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'
         } ${isDark ? 'bg-[#F4B41A] text-black hover:bg-[#FFD700]' : 'bg-[#D32F2F] text-white hover:bg-[#B71C1C]'}`}
       >

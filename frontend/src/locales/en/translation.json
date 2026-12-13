@@ -615,5 +615,42 @@
     "welcomeBack": "Welcome Back!",
     "online": "Online"
   },
-  "loading": "Loading..."
+  "loading": "Loading...",
+  "searchPro": {
+    "button": "Search",
+    "placeholder": "Search dishes, categories, pages or articles...",
+    "close": "Close",
+    "clear": "Clear",
+    "filters": "Filters",
+    "category": "Category",
+    "maxPrice": "Max price",
+    "any": "Any",
+    "sortBy": "Sort by",
+    "sort": { "relevance": "Best match", "priceLow": "Lowest price", "priceHigh": "Highest price" },
+    "reset": "Clear filters",
+    "dishes": "Dishes",
+    "count": "{{count}} found",
+    "pagesAndArticles": "Pages & articles",
+    "pages": {
+      "menu": "Menu",
+      "articles": "Articles",
+      "about": "About us",
+      "contact": "Contact & location",
+      "careers": "Careers",
+      "dessertArticle": "Persian ice cream & Faloodeh in Qatar"
+    },
+    "noResults": "Nothing found",
+    "tryAnother": "Try another word or clear the filters.",
+    "suggestionsTitle": "Try searching for",
+    "suggestions": ["Kebab", "Chicken", "Rice", "Drinks", "Ice cream", "Breakfast"],
+    "recent": "Recent searches",
+    "clearRecent": "Clear",
+    "seeAll": "See all in the full menu",
+    "refine": "{{count}} more results, narrow your search.",
+    "hint": "↑↓ move • Enter open • Esc close"
+  },
+  "bottomBar": {
+    "openMenu": "Open menu",
+    "account": "My account"
+  }
 }

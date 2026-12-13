@@ -5,6 +5,9 @@
 
 @layer base {
   :root {
+    /* ===== ارتفاع هدر و نوار پایین (برای جای‌گذاری المان‌های ثابت) ===== */
+    --header-h: calc(57px + env(safe-area-inset-top, 0px));
+    --bottom-bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
     /* ===== رنگ‌های تم لایت ===== */
     --bg-primary: #FFF8F0;
     --bg-secondary: #FFFFFF;
@@ -15,6 +18,10 @@
     --text-muted: #666666;
     --border-color: #E8DDD0;
     --shadow-color: rgba(211, 47, 47, 0.08);
+  }
+
+  @media (min-width: 768px) {
+    :root { --header-h: calc(65px + env(safe-area-inset-top, 0px)); }
   }
 
   .dark {
@@ -232,4 +239,10 @@ html.dark {
 /* canvas داخل modal حتماً باید بک‌گراند شفاف باشه */
 canvas.galaxy-burst {
   background: transparent !important;
+}
+
+/* horizontal chip rows: hide the scrollbar but keep swipe/scroll */
+@layer utilities {
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
 }

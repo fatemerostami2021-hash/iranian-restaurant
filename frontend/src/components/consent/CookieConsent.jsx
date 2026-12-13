@@ -96,7 +96,7 @@ export default function CookieConsent({ openOnMount = false }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 40 }}
           transition={{ duration: 0.3 }}
-          className="fixed z-[90] bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[24rem] max-h-[85vh] overflow-y-auto bg-[#1C1C1C] border border-[#FFD700]/20 rounded-3xl p-5 sm:p-6 shadow-2xl"
+          className="fixed z-[90] bottom-[calc(var(--bottom-bar-h)+0.75rem)] left-3 right-3 sm:left-auto sm:right-4 sm:bottom-[calc(var(--bottom-bar-h)+1rem)] sm:w-[24rem] max-h-[85vh] overflow-y-auto bg-[#1C1C1C] border border-[#FFD700]/20 rounded-3xl p-5 sm:p-6 shadow-2xl"
           style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}
         >
           <button

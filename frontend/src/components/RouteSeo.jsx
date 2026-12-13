@@ -126,6 +126,8 @@ export default function RouteSeo() {
       <meta property="og:image" content={OG_IMAGE} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:domain" content="kababdagh.com" />
+      <meta name="twitter:site" content="@kabab.dagh.nan.dagh" />
+      <meta name="twitter:creator" content="@kabab.dagh.nan.dagh" />
       <meta name="twitter:image" content={OG_IMAGE} />
       <meta name="twitter:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />
       {page && <title>{page.t}</title>}

@@ -150,7 +150,7 @@ export default function InstallPromptManager() {
       exit={{ y: 100, opacity: 0 }}
       transition={{ type: 'spring', damping: 25, stiffness: 300 }}
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:w-96 z-[70] rounded-2xl border shadow-2xl ${cardBg} p-3.5 flex items-center gap-3`}
+      className={`fixed bottom-[calc(var(--bottom-bar-h)+1rem)] left-4 right-4 md:left-auto md:right-6 md:w-96 z-[70] rounded-2xl border shadow-2xl ${cardBg} p-3.5 flex items-center gap-3`}
     >
       <img src={appIcon} alt="Kabab Dagh Nan Dagh" className="w-11 h-11 rounded-xl object-contain shrink-0" />
       <div className="flex-1 min-w-0">

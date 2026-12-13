@@ -75,7 +75,7 @@ export default function PWAUpdatePrompt() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className={`fixed bottom-0 inset-x-0 z-[70] p-4 flex items-center justify-center`}
+          className={`fixed bottom-0 inset-x-0 z-[70] p-4 pb-[calc(var(--bottom-bar-h)+1rem)] flex items-center justify-center`}
         >
           <div
             className={`flex items-center gap-4 px-5 py-3.5 rounded-2xl shadow-2xl border max-w-md w-full mx-4 ${
