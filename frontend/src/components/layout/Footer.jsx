@@ -42,7 +42,7 @@ export default function Footer() {
 
   const quickLinks = [
     { key: 'home', href: '/' },
-    { key: 'menu', href: '/menu' },
+    { key: 'menu', href: '/' },
     { key: 'articles', href: '/articles' },
     { key: 'about', href: '/about' },
     { key: 'contact', href: '/contact' },

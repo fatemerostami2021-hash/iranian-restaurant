@@ -4,12 +4,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { GiHamburgerMenu } from 'react-icons/gi';
 import { MdSearch, MdRestaurantMenu } from 'react-icons/md';
 
 import MobileNav from './MobileNav';
 import AuthModal from '../ui/AuthModal';
 import SearchMegaMenu from '../search/SearchMegaMenu';
+import WaveText from './WaveText';
 import { useTheme } from '../../context/ThemeContext';
 
 export default function Header() {
@@ -43,9 +43,9 @@ export default function Header() {
   const barClasses = isDark ? 'bg-[#1C1C1C]/95 border-[#F4B41A]/30' : 'bg-[#FFF8F0]/95 border-[#D32F2F]/20';
   const brandColor = isDark ? 'text-[#F4B41A]' : 'text-[#D32F2F]';
   const iconBtn = isDark
-    ? 'text-white hover:text-[#F4B41A] hover:bg-white/10'
-    : 'text-[#1A1A1A] hover:text-[#D32F2F] hover:bg-black/5';
-  const menuBtn = isDark ? 'bg-[#FFD700] text-black' : 'bg-[#D32F2F] text-white';
+    ? 'text-white hover:text-[#FFD700] hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#FFD700]/60 aria-expanded:bg-[#FFD700]/20'
+    : 'text-[#1A1A1A] hover:text-[#B8860B] hover:bg-[#FFD700]/25 focus-visible:ring-2 focus-visible:ring-[#FFD700] aria-expanded:bg-[#FFD700]/35';
+  const menuBtn = 'kd-blink-btn bg-[#FFD700] text-black focus-visible:ring-4 focus-visible:ring-[#FFD700]/50';
   const searchPill = isDark
     ? 'bg-white/5 border-white/10 text-gray-300 hover:border-[#F4B41A]/50'
     : 'bg-white border-[#E8DDD0] text-gray-600 hover:border-[#D32F2F]/40';
@@ -61,13 +61,15 @@ export default function Header() {
             <img
               src={logoSrc}
               alt=""
-              className="h-9 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
+              className="kd-blink-logo h-9 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
               loading="eager"
               width="200"
               height="129"
             />
             <span className="min-w-0 leading-tight">
-              <span className={`block text-[13.5px] sm:text-lg md:text-xl font-black leading-[1.15] ${brandColor} line-clamp-2 sm:line-clamp-1`}>{t('restaurant.name')}</span>
+              <span className={`block text-[13.5px] sm:text-lg md:text-xl font-black leading-[1.15] ${brandColor} line-clamp-2 sm:line-clamp-1`}>
+                <WaveText text={t('restaurant.name')} />
+              </span>
               <span className={`hidden sm:block text-xs font-bold truncate ${isDark ? 'text-gray-200' : 'text-[#3A3A3A]'}`}>{t('brand.tagline')}</span>
             </span>
           </Link>
@@ -110,7 +112,11 @@ export default function Header() {
               aria-expanded={menuOpen}
               className={`p-2 rounded-xl transition-colors ${iconBtn}`}
             >
-              <GiHamburgerMenu size={24} />
+              <span className="flex flex-col items-end gap-[5px] w-6" aria-hidden="true">
+                <span className="block h-[3px] w-6 rounded-full bg-current" />
+                <span className="block h-[3px] w-3.5 rounded-full bg-current" />
+                <span className="block h-[3px] w-[18px] rounded-full bg-current" />
+              </span>
             </button>
           </div>
         </div>

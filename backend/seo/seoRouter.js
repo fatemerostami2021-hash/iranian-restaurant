@@ -82,7 +82,9 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
     "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.googleusercontent.com https://via.placeholder.com",
     "media-src 'self' blob: data:",
     "object-src 'none'",
-    `script-src 'self' 'nonce-${nonce}' https://accounts.google.com https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://static.cloudflareinsights.com`,
+    // strict CSP: only scripts carrying this request's nonce (and scripts they load) may run.
+    // 'self' / https: / 'unsafe-inline' are only fallbacks for very old browsers; modern ones ignore them.
+    `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https: 'unsafe-inline'`,
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
     "connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://oauth2.googleapis.com https://www.googleapis.com https://cloudflareinsights.com",

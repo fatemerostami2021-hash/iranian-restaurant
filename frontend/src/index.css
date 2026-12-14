@@ -246,3 +246,23 @@ canvas.galaxy-burst {
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
 }
+
+
+/* header life: logo + Menu button softly blink, brand letters wave. Off for "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes kd-blink-logo {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(255, 215, 0, 0)); }
+    50% { opacity: 0.78; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.95)); }
+  }
+  @keyframes kd-blink-btn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.75); filter: brightness(1); }
+    50% { box-shadow: 0 0 0 7px rgba(255, 215, 0, 0); filter: brightness(1.12); }
+  }
+  @keyframes kd-wave {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-3px); }
+  }
+  .kd-blink-logo { animation: kd-blink-logo 2.2s ease-in-out infinite; }
+  .kd-blink-btn { animation: kd-blink-btn 2s ease-in-out infinite; }
+  .kd-wave { animation: kd-wave 2.4s ease-in-out infinite; will-change: transform; }
+}

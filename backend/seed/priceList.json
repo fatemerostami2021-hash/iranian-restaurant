@@ -1,0 +1,387 @@
+[
+ {
+  "code": "0063",
+  "name": "Hot Paya Stew with Bread & Salad (Baja Dagh)",
+  "price": 85
+ },
+ {
+  "code": "0064",
+  "name": "Shirazi Herb Soup (Ash Sabzi Shirazi Dagh)",
+  "price": 20
+ },
+ {
+  "code": "0065",
+  "name": "Cheese Bread",
+  "price": 7
+ },
+ {
+  "code": "0066",
+  "name": "Zaatar Bread",
+  "price": 7
+ },
+ {
+  "code": "0067",
+  "name": "Traditional Foul (Foul)",
+  "price": 18
+ },
+ {
+  "code": "0068",
+  "name": "Grilled Liver",
+  "price": 35
+ },
+ {
+  "code": "0069",
+  "name": "Egg with Bread & Salad",
+  "price": 18
+ },
+ {
+  "code": "0070",
+  "name": "Tomato Paste Omelette",
+  "price": 20
+ },
+ {
+  "code": "0071",
+  "name": "Fresh Tomato Omelette",
+  "price": 20
+ },
+ {
+  "code": "0072",
+  "name": "Egyptian Foul (Foul Masri)",
+  "price": 10
+ },
+ {
+  "code": "0073",
+  "name": "Hummus (Large) (Hummus)",
+  "price": 10
+ },
+ {
+  "code": "0074",
+  "name": "Hummus (Small) (Hummus)",
+  "price": 10
+ },
+ {
+  "code": "0075",
+  "name": "Mahyawa Bread (Khubz Mahyawa)",
+  "price": 5
+ },
+ {
+  "code": "0001",
+  "name": "Mixed Tikka (6 Skewers) (Mix Tikka)",
+  "price": 75
+ },
+ {
+  "code": "0002",
+  "name": "Mutton Kofta (4 Skewers) (Kofta Lahm)",
+  "price": 50
+ },
+ {
+  "code": "0003",
+  "name": "Saffron Chicken Kebab (4 Skewers) (Dajaj Zafaran)",
+  "price": 45
+ },
+ {
+  "code": "0004",
+  "name": "Yogurt-Marinated Chicken (4 Skewers) (Dajaj Laban)",
+  "price": 45
+ },
+ {
+  "code": "0005",
+  "name": "Grilled Lamb Chops (4 Pieces) (Reesh)",
+  "price": 75
+ },
+ {
+  "code": "0006",
+  "name": "Chicken Kofta (4 Skewers) (Kofta Dajaj)",
+  "price": 45
+ },
+ {
+  "code": "0007",
+  "name": "Grilled Chicken Wings (4 Skewers) (Ajniha Dajaj)",
+  "price": 40
+ },
+ {
+  "code": "0008",
+  "name": "Traditional Kebab (4 Skewers) (Kabab)",
+  "price": 50
+ },
+ {
+  "code": "0009",
+  "name": "Saffron Chicken Kebab with Rice (Dajaj Zafaran)",
+  "price": 40
+ },
+ {
+  "code": "0010",
+  "name": "Mix Grill (1 Person, 4 skewers) (Mashawi Mishkal)",
+  "price": 45
+ },
+ {
+  "code": "0010-2",
+  "name": "Mix Grill (2 Persons, 8 skewers) (Mashawi Mishkal)",
+  "price": 80
+ },
+ {
+  "code": "0011",
+  "name": "Mutton Kofta with Rice (Kofta Lahm)",
+  "price": 45
+ },
+ {
+  "code": "0012",
+  "name": "Chicken Kofta with Rice (Kofta Dajaj)",
+  "price": 40
+ },
+ {
+  "code": "0013",
+  "name": "Barg Kebab with Rice (Kabab Barg Irani)",
+  "price": 75
+ },
+ {
+  "code": "0014",
+  "name": "BBQ Chicken with Rice (Dajaj Mashwi)",
+  "price": 40
+ },
+ {
+  "code": "0015",
+  "name": "BBQ Chicken with Bread (Dajaj Mashwi)",
+  "price": 35
+ },
+ {
+  "code": "0018",
+  "name": "Hot Paya Stew with Bread & Salad (Full) (Baja Dagh)",
+  "price": 75
+ },
+ {
+  "code": "0019",
+  "name": "Barberry Rice (Zershk Polo Irani)",
+  "price": 38
+ },
+ {
+  "code": "0020",
+  "name": "Okra Stew with Mutton (Khoresh Bamieh)",
+  "price": 35
+ },
+ {
+  "code": "0021",
+  "name": "Lentil Stew with Meat (Gheimeh Irani)",
+  "price": 35
+ },
+ {
+  "code": "0022",
+  "name": "Kofta Mutton Sandwich",
+  "price": 15
+ },
+ {
+  "code": "0023",
+  "name": "Sandwich (Mutton/Chicken/Kofta)",
+  "price": 45
+ },
+ {
+  "code": "0024",
+  "name": "Irani Rice Plate",
+  "price": 15
+ },
+ {
+  "code": "0025",
+  "name": "Grilled Liver (350g)",
+  "price": 35
+ },
+ {
+  "code": "0026",
+  "name": "Grilled Liver & Kidney",
+  "price": 40
+ },
+ {
+  "code": "0027",
+  "name": "Barg Kebab (Kabab Barg Irani)",
+  "price": 70
+ },
+ {
+  "code": "0034",
+  "name": "Mutton Kebab (1 Skewer)",
+  "price": 11
+ },
+ {
+  "code": "0035",
+  "name": "Mutton Kofta (1 Skewer)",
+  "price": 10
+ },
+ {
+  "code": "0036",
+  "name": "Spicy Mutton Kofta (1 Skewer)",
+  "price": 10
+ },
+ {
+  "code": "0037",
+  "name": "Lamb Chop (1 Piece) (Reesh)",
+  "price": 12
+ },
+ {
+  "code": "0038",
+  "name": "Chicken Kebab (1 Skewer)",
+  "price": 9
+ },
+ {
+  "code": "0039",
+  "name": "Yogurt Chicken (1 Skewer)",
+  "price": 9
+ },
+ {
+  "code": "0040",
+  "name": "Chicken Kofta (1 Skewer)",
+  "price": 9
+ },
+ {
+  "code": "0041",
+  "name": "Chicken Wing (1 Skewer)",
+  "price": 9
+ },
+ {
+  "code": "0042",
+  "name": "Spicy Chicken (1 Skewer)",
+  "price": 9
+ },
+ {
+  "code": "0043",
+  "name": "Liver-Kidney-Heart (1 Skewer)",
+  "price": 9
+ },
+ {
+  "code": "0016",
+  "name": "Mixed Grill Oval Tray (10 Persons) (Mashawi Mishkal)",
+  "price": 600
+ },
+ {
+  "code": "0016-2",
+  "name": "Mixed Grill Oval Tray (15 Persons) (Mashawi Mishkal)",
+  "price": 850
+ },
+ {
+  "code": "0016-3",
+  "name": "Mixed Grill Oval Tray (20 Persons) (Mashawi Mishkal)",
+  "price": 1200
+ },
+ {
+  "code": "0017",
+  "name": "Mixed Grill Round Tray (5 Persons) (Mashawi Mishkal)",
+  "price": 300
+ },
+ {
+  "code": "0028",
+  "name": "Hummus (Large Plate) (Hummus)",
+  "price": 10
+ },
+ {
+  "code": "0029",
+  "name": "Mahyawa Bread (3 breads) (Khubz Mahyawa)",
+  "price": 15
+ },
+ {
+  "code": "0030",
+  "name": "Shirazi Salad (Salad Shirazi)",
+  "price": 10
+ },
+ {
+  "code": "0032",
+  "name": "Yogurt and Cucumber",
+  "price": 9
+ },
+ {
+  "code": "0033",
+  "name": "Garlic Yogurt",
+  "price": 9
+ },
+ {
+  "code": "0044",
+  "name": "Tandoor Bread Irani (Khubz Tandoor)",
+  "price": 1
+ },
+ {
+  "code": "0045",
+  "name": "Cheese Bread (Side)",
+  "price": 7
+ },
+ {
+  "code": "0046",
+  "name": "Mahyawa Bread (Side) (Khubz Mahyawa)",
+  "price": 5
+ },
+ {
+  "code": "0047",
+  "name": "Rocca Salad (Salad Jarjeer)",
+  "price": 10
+ },
+ {
+  "code": "0048",
+  "name": "Yogurt (Leban)",
+  "price": 8
+ },
+ {
+  "code": "0049",
+  "name": "Hummus (Side) (Hummus)",
+  "price": 10
+ },
+ {
+  "code": "0050",
+  "name": "Shirazi Salad (300g) (Salad Shirazi)",
+  "price": 10
+ },
+ {
+  "code": "0051",
+  "name": "Yogurt and Cucumber (500g)",
+  "price": 8
+ },
+ {
+  "code": "0052",
+  "name": "Garlic Yogurt (500g)",
+  "price": 8
+ },
+ {
+  "code": "0059",
+  "name": "Side Dish",
+  "price": 7
+ },
+ {
+  "code": "0060",
+  "name": "Salad",
+  "price": 7
+ },
+ {
+  "code": "0061",
+  "name": "Irani Bread (1pc) (Khubz Irani)",
+  "price": 1
+ },
+ {
+  "code": "0062",
+  "name": "French Fries (100g)",
+  "price": 10
+ },
+ {
+  "code": "0053",
+  "name": "Hot Tea (Chai)",
+  "price": 3
+ },
+ {
+  "code": "0054",
+  "name": "Pepsi (330ml)",
+  "price": 3
+ },
+ {
+  "code": "0055",
+  "name": "7up (330ml)",
+  "price": 3
+ },
+ {
+  "code": "0056",
+  "name": "Mountain Dew (330ml)",
+  "price": 3
+ },
+ {
+  "code": "0057",
+  "name": "Laban (300ml) (Laban)",
+  "price": 3
+ },
+ {
+  "code": "0058",
+  "name": "Mineral Water (500ml)",
+  "price": 2
+ }
+]

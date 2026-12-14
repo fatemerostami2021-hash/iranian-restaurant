@@ -74,8 +74,6 @@ export function renderShell(template, page = {}) {
     head.push('<meta data-rh="true" property="og:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />');
     head.push(`<meta data-rh="true" name="twitter:card" content="summary_large_image" />`);
     head.push(`<meta data-rh="true" name="twitter:domain" content="kababdagh.com" />`);
-    head.push(`<meta data-rh="true" name="twitter:site" content="@kabab.dagh.nan.dagh" />`);
-    head.push(`<meta data-rh="true" name="twitter:creator" content="@kabab.dagh.nan.dagh" />`);
     head.push(`<meta data-rh="true" name="twitter:title" content="${esc(title)}" />`);
     head.push(`<meta data-rh="true" name="twitter:description" content="${esc(description)}" />`);
     head.push(`<meta data-rh="true" name="twitter:image" content="${esc(image)}" />`);
@@ -94,6 +92,10 @@ export function renderShell(template, page = {}) {
   if (nonce) {
     html = html.replace(/<script\b([^>]*)>/gi, (tag, attrs) =>
       /\bnonce\s*=/.test(attrs) ? tag : `<script${attrs} nonce="${esc(nonce)}">`,
+    );
+    // module preloads are governed by script-src as well
+    html = html.replace(/<link\b([^>]*\brel="modulepreload"[^>]*)>/gi, (tag, attrs) =>
+      /\bnonce\s*=/.test(attrs) ? tag : `<link${attrs} nonce="${esc(nonce)}">`,
     );
   }
   return html;

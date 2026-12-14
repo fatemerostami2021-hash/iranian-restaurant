@@ -63,8 +63,8 @@ export default function AdminLayout() {
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FFD700] flex items-center justify-center">
-                <span className="text-black font-black text-lg">K</span>
+              <div className="w-11 h-11 rounded-xl bg-[#1C1C1C] border border-[#FFD700]/40 flex items-center justify-center overflow-hidden">
+                <img src="/images/logo/logo-header.webp" alt="Kabab Dagh Nan Dagh" className="w-full h-full object-contain p-0.5" width="40" height="40" />
               </div>
               <div>
                 <h1 className="text-lg font-black text-[#FFD700] leading-tight">
