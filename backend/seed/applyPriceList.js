@@ -16,8 +16,11 @@ import { diffPrices } from './priceListLogic.js';
 
 dotenv.config();
 const apply = process.argv.includes('--apply');
+// --skip=0072,0031  -> leave these codes untouched
+const skip = new Set((process.argv.find((a) => a.startsWith('--skip=')) || '').replace('--skip=', '').split(',').filter(Boolean));
 const here = path.dirname(fileURLToPath(import.meta.url));
-const list = JSON.parse(fs.readFileSync(path.join(here, 'priceList.json'), 'utf8'));
+const list = JSON.parse(fs.readFileSync(path.join(here, 'priceList.json'), 'utf8')).filter((i) => !skip.has(String(i.code)));
+if (skip.size) console.log('Skipping codes:', [...skip].join(', '));
 
 await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/iranian-restaurant');
 const dishes = await Dish.find({}).lean();

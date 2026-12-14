@@ -31,7 +31,6 @@ export default function DessertSection() {
   return (
     <section className="dz dz-hero dz-cine" dir={dir} lang={lang} aria-label={ad.eyebrow}>
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
       <DessertBrand brand={ad.brand} headline={ad.headline} sub={ad.sub} tone={tone} />
       <DessertCanvas

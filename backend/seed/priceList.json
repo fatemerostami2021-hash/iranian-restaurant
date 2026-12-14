@@ -383,5 +383,10 @@
   "code": "0058",
   "name": "Mineral Water (500ml)",
   "price": 2
+ },
+ {
+  "code": "0031",
+  "name": "Halwa (500g)",
+  "price": 15
  }
 ]

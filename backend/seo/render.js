@@ -43,6 +43,7 @@ export function renderShell(template, page = {}) {
     jsonLd = [],
     snapshot = '',
     nonce = '',
+    preloadImages = [],
   } = page;
 
   let html = template;
@@ -82,6 +83,7 @@ export function renderShell(template, page = {}) {
   if (noindex) head.push('<meta name="robots" content="noindex, follow" />');
   else if (title) head.push(`<link data-rh="true" rel="canonical" href="${esc(url)}" />`);
   for (const obj of jsonLd) head.push(jsonLdTag(obj));
+  for (const href of preloadImages) head.push(`<link rel="preload" as="image" href="${esc(href)}" fetchpriority="high" />`);
   if (snapshot) head.push(SNAPSHOT_CSS);
 
   html = html.replace('</head>', () => `${head.join('\n    ')}\n  </head>`);

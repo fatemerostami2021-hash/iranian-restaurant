@@ -328,7 +328,8 @@ export const restaurantFacts = {
   telephone: '+974-XXXX-XXXX', // ← replace with real number
   url: 'https://kababdaghnan.com', // ← replace with real domain
   openingHours: [
-    'Mo-Su 12:00-23:00',
+    'Sa-Th 10:00-01:00',
+    'Fr 08:00-01:00',
   ],
   sameAs: [
     // ← replace with real social profiles

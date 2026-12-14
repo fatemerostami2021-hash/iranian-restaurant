@@ -72,6 +72,17 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
       }
     });
 
+  // The first dish card is the largest thing on the menu home page (LCP). Preloading its image from the HTML
+  // lets the browser start the download before React has even loaded. Same URL the first DishCard uses.
+  const firstDishImage = (dishes = []) => {
+    const dish = dishes.find((d) => d.category === 'main') || dishes[0];
+    const img = dish?.images?.[0];
+    if (typeof img === 'string' && img.startsWith('/uploads/')) {
+      return [`/cdn-cgi/image/width=640,quality=80,format=auto${img}`];
+    }
+    return [];
+  };
+
   // ---------- responses ----------
   const htmlCsp = (nonce) => [
     "default-src 'self'",
@@ -198,6 +209,7 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
       ...PAGES['/'],
       path: '/',
       snapshot: homeSnapshot({ articles, dishes }),
+      preloadImages: firstDishImage(dishes),
       jsonLd: [
         {
           '@context': 'https://schema.org',

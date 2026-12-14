@@ -204,9 +204,7 @@ export default function MenuHero({ isDark = false }) {
         />
 
         {/* JSON-LD: Restaurant schema */}
-        <script type="application/ld+json">{JSON.stringify(restaurantSchema)}</script>
         {/* JSON-LD: Menu schema */}
-        <script type="application/ld+json">{JSON.stringify(menuSchema)}</script>
       </Helmet>
 
       <section

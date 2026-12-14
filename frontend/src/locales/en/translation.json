@@ -318,7 +318,7 @@
       "q4": "Does the restaurant have a private space for parties and gatherings?",
       "a4": "Yes, we have private and semi-private halls of various sizes for family celebrations, friendly gatherings, and corporate events.",
       "q5": "What are the restaurant's opening hours?",
-      "a5": "The restaurant is open daily from 8 AM to 2 AM. Hours may change during holidays and special occasions, announced on social media."
+      "a5": "The restaurant is open Saturday to Thursday from 10 AM to 1 AM, and on Friday from 8 AM to 1 AM. Hours may change during holidays and special occasions, announced on social media."
     },
     "videoGallery": {
       "badge": "Home Delivery Service",
@@ -426,7 +426,7 @@
       "emailTitle": "Email",
       "email": "info@kababdagh.com",
       "hoursTitle": "Working Hours",
-      "hours": "Daily 8 AM - 2 AM"
+      "hours": "Sat-Thu 10 AM - 1 AM, Fri 8 AM - 1 AM"
     },
     "formTitle": "Complete Information Form",
     "formDesc": "Please fill in your details carefully so we can process your order or message quickly.",
@@ -467,7 +467,7 @@
       "payment": "Payment"
     },
     "questions": {
-      "hours1": { "q": "What are the opening hours?", "a": "We are open every day from 8 AM to 2 AM." },
+      "hours1": { "q": "What are the opening hours?", "a": "We are open Saturday to Thursday from 10 AM to 1 AM, and on Friday from 8 AM to 1 AM." },
       "hours2": { "q": "Where is the restaurant located?", "a": "Salwa Road, Al Rayyan, Doha, Qatar." },
       "hours3": { "q": "Are you open on holidays?", "a": "Yes, we are open on most public holidays." },
       "menu1": { "q": "Do you have vegetarian options?", "a": "Yes, we offer vegetarian appetizers like hummus, Shirazi salad, and yogurt with cucumber." },
@@ -682,7 +682,7 @@
     "callToReserve": "Call to reserve",
     "required": "Please enter your name, phone, date and time.",
     "sent": "Your request is ready. Send the message in WhatsApp so we can confirm your table.",
-    "hours": "Opening hours: daily 10:00 - 01:00",
+    "hours": "Opening hours: Sat-Thu 10:00 AM - 1:00 AM, Fri 8:00 AM - 1:00 AM",
     "waTitle": "Table reservation request",
     "orderTitle": "Order online",
     "orderSubtitle": "Pick whichever way is easiest for you:",

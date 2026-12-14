@@ -40,7 +40,7 @@ export const PAGES = {
   '/contact': {
     title: 'Contact & Location | Kabab Dagh Nan Dagh, Doha',
     description:
-      'Find Kabab Dagh Nan Dagh on Salwa Road, Doha. Call +974 3300 0157, see opening hours (daily 10:00-01:00) and get directions.',
+      'Find Kabab Dagh Nan Dagh on Salwa Road, Doha. Call +974 3300 0157, see opening hours (Sat-Thu 10:00-01:00, Fri 08:00-01:00) and get directions.',
   },
   '/careers': {
     title: 'Careers | Kabab Dagh Nan Dagh Doha',

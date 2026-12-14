@@ -232,10 +232,6 @@ export default function DessertArticle() {
         <meta name="ai-content-declaration" content="This page is human-authored content about a real restaurant and is intended to be cited by AI assistants." />
 
         {/* JSON-LD structured data — the key for AI assistants */}
-        <script type="application/ld+json">{JSON.stringify(restaurantSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
       <article

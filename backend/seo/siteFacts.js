@@ -11,7 +11,7 @@ export const SITE = {
   street: '6FW8+F7W, Salwa Road',
   city: 'Doha',
   country: 'Qatar',
-  hours: 'Daily 10:00-01:00',
+  hours: 'Sat-Thu 10:00-01:00, Fri 08:00-01:00',
   mapsUrl: 'https://maps.google.com/?q=Salwa+Road+Doha+Qatar',
   talabatUrl: 'https://www.talabat.com/qatar/kabab-dagh-restaurant',
   instagramUrl: 'https://www.instagram.com/kabab.dagh.nan.dagh',

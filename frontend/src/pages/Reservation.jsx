@@ -23,15 +23,16 @@ const DELIVERY_APPS = [
   { id: 'keeta', name: { fa: 'کیتا', en: 'Keeta', ar: 'كيتا' }, url: 'https://courier.keeta-global.com/', color: '#ffcc00', letter: 'K', dark: true },
 ];
 
-// 10:00 ... 00:30 (the restaurant closes at 01:00)
-const TIMES = (() => {
+// Opening hours (same as Google Maps): Sat-Thu 10:00-01:00, Friday 08:00-01:00. Last booking 00:30.
+const timesFor = (dateStr) => {
+  const isFriday = dateStr ? new Date(`${dateStr}T12:00:00`).getDay() === 5 : false;
   const out = [];
-  for (let m = 10 * 60; m <= 24 * 60 + 30; m += 30) {
+  for (let m = (isFriday ? 8 : 10) * 60; m <= 24 * 60 + 30; m += 30) {
     const h = Math.floor(m / 60) % 24;
     out.push(`${String(h).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
   }
   return out;
-})();
+};
 
 const todayISO = () => {
   const d = new Date();
@@ -48,8 +49,13 @@ export default function Reservation() {
   const [form, setForm] = useState({ name: '', phone: '', date: '', time: '', guests: 2, seating: 'standard', notes: '' });
   const [status, setStatus] = useState(null); // { type: 'error' | 'success', msg }
   const min = useMemo(todayISO, []);
+  const times = useMemo(() => timesFor(form.date), [form.date]);
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const set = (key) => (e) => setForm((f) => {
+    const next = { ...f, [key]: e.target.value };
+    if (key === 'date' && next.time && !timesFor(next.date).includes(next.time)) next.time = '';
+    return next;
+  });
   const setGuests = (n) => setForm((f) => ({ ...f, guests: Math.min(20, Math.max(1, n)) }));
 
   const phoneHref = `tel:${siteSettings.phoneNumber.replace(/\s/g, '')}`;
@@ -162,7 +168,7 @@ export default function Reservation() {
                   <label htmlFor="rs-time" className={labelCls}>{t('reservationPage.time')}</label>
                   <select id="rs-time" value={form.time} onChange={set('time')} className={inputCls}>
                     <option value="">--:--</option>
-                    {TIMES.map((x) => <option key={x} value={x}>{x}</option>)}
+                    {times.map((x) => <option key={x} value={x}>{x}</option>)}
                   </select>
                 </div>
               </div>

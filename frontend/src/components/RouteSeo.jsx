@@ -116,7 +116,7 @@ const PAGES = {
   '/contact': {
     en: {
       t: 'Contact & Location | Kabab Dagh Nan Dagh, Doha',
-      d: 'Find Kabab Dagh Nan Dagh on Salwa Road, Doha. Call +974 3300 0157, see opening hours (daily 10:00-01:00) and get directions.',
+      d: 'Find Kabab Dagh Nan Dagh on Salwa Road, Doha. Call +974 3300 0157, see opening hours (Sat-Thu 10:00-01:00, Fri 08:00-01:00) and get directions.',
     },
     fa: {
       t: 'تماس و آدرس | کباب داغ نان داغ، دوحه',
@@ -124,7 +124,7 @@ const PAGES = {
     },
     ar: {
       t: 'اتصل بنا والموقع | كباب داغ نان داغ، الدوحة',
-      d: 'موقع كباب داغ نان داغ في شارع سلوى بالدوحة. اتصل على ‎+974 3300 0157‎، ساعات العمل (يوميًا 10:00-01:00) والاتجاهات.',
+      d: 'موقع كباب داغ نان داغ في شارع سلوى بالدوحة. اتصل على ‎+974 3300 0157‎، ساعات العمل (السبت–الخميس 10:00–01:00، الجمعة 08:00–01:00) والاتجاهات.',
     },
   },
   '/careers': {

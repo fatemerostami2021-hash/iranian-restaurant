@@ -114,8 +114,8 @@ export default function Header() {
             >
               <span className="flex flex-col items-end gap-[5px] w-6" aria-hidden="true">
                 <span className="block h-[3px] w-6 rounded-full bg-current" />
-                <span className="block h-[3px] w-3.5 rounded-full bg-current" />
                 <span className="block h-[3px] w-[18px] rounded-full bg-current" />
+                <span className="block h-[3px] w-3 rounded-full bg-current" />
               </span>
             </button>
           </div>
