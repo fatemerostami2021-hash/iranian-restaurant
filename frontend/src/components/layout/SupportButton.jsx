@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FiPhone, FiMessageCircle, FiX, FiChevronRight, FiArrowRight } from 'react-icons/fi';
-import { FaInstagram, FaTelegramPlane } from 'react-icons/fa';
+import { FaInstagram, FaTelegramPlane, FaFacebookF } from 'react-icons/fa';
 import { MdSupportAgent } from 'react-icons/md';
 import { siteSettings } from '../../config/siteSettings';
 import { useTheme } from '../../context/ThemeContext';
@@ -36,6 +36,7 @@ export default function SupportButton() {
     { key: 'whatsapp', icon: FiMessageCircle, label: t('supportAgent.actions.whatsapp', 'واتساپ'), color: 'bg-[#25D366] text-white', href: `https://wa.me/${siteSettings.whatsappNumber}` },
     { key: 'call', icon: FiPhone, label: t('supportAgent.actions.call', 'تماس'), color: 'bg-[#007EE5] text-white', href: `tel:${siteSettings.phoneNumber.replace(/\s/g, '')}` },
     { key: 'telegram', icon: FaTelegramPlane, label: t('supportAgent.actions.telegram', 'تلگرام'), color: 'bg-[#229ED9] text-white', href: siteSettings.telegram },
+    { key: 'facebook', icon: FaFacebookF, label: 'Facebook', color: 'bg-[#1877F2] text-white', href: siteSettings.facebook },
     { key: 'instagram', icon: FaInstagram, label: t('supportAgent.actions.instagram', 'اینستاگرام'), color: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white', href: siteSettings.instagram },
   ];
 

@@ -21,7 +21,7 @@ const visit = () => `
     <a href="${SITE.mapsUrl}">Directions on Google Maps</a>
   </address>
   <p>Order online on this website or through <a href="${SITE.talabatUrl}">Talabat</a>.
-  Follow us on <a href="${SITE.instagramUrl}">Instagram</a> and <a href="${SITE.tiktokUrl}">TikTok</a>.</p>
+  Follow us on <a href="${SITE.instagramUrl}">Instagram</a>, <a href="${SITE.facebookUrl}">Facebook</a> and <a href="${SITE.tiktokUrl}">TikTok</a>.</p>
 </section>`;
 
 const fmtDate = (d) => {

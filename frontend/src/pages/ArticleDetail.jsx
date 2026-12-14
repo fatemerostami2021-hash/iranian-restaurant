@@ -398,9 +398,6 @@ export default function ArticleDetail() {
         <meta property="og:description" content={seoDesc} />
         <meta property="og:url" content={`https://kababdagh.com/articles/${article.slug}`} />
         <meta property="og:image" content={seoImage} />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={seoDesc} />
-        <meta name="twitter:image" content={seoImage} />
       </Helmet>
       {/* Progress Bar */}
       <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent">

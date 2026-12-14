@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { FiMapPin, FiClock, FiInstagram, FiPhone } from 'react-icons/fi';
+import { FiMapPin, FiClock, FiInstagram, FiFacebook, FiPhone } from 'react-icons/fi';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
 import { MdWorkOutline } from 'react-icons/md';
 import { siteSettings } from '../../config/siteSettings';
@@ -36,6 +36,7 @@ export default function Footer() {
   const socialLinks = [
     { icon: FaWhatsapp, label: 'WhatsApp', href: `https://wa.me/${siteSettings.whatsappNumber}`, color: isDark ? 'hover:bg-[#25D366]' : 'hover:bg-[#25D366] hover:text-white' },
     { icon: FiInstagram, label: 'Instagram', href: siteSettings.instagram, color: isDark ? 'hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF]' : 'hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white' },
+    { icon: FiFacebook, label: 'Facebook', href: siteSettings.facebook, color: isDark ? 'hover:bg-[#1877F2]' : 'hover:bg-[#1877F2] hover:text-white' },
     { icon: FaTelegramPlane, label: 'Telegram', href: siteSettings.telegram, color: isDark ? 'hover:bg-[#229ED9]' : 'hover:bg-[#229ED9] hover:text-white' },
     { icon: FiPhone, label: 'Phone', href: `tel:${siteSettings.phoneNumber.replace(/\s/g, '')}`, color: isDark ? 'hover:bg-[#007EE5]' : 'hover:bg-[#007EE5] hover:text-white' },
   ];

@@ -15,6 +15,7 @@ export const SITE = {
   mapsUrl: 'https://maps.google.com/?q=Salwa+Road+Doha+Qatar',
   talabatUrl: 'https://www.talabat.com/qatar/kabab-dagh-restaurant',
   instagramUrl: 'https://www.instagram.com/kabab.dagh.nan.dagh',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61590164198086',
   tiktokUrl: 'https://www.tiktok.com/@kabab.dagh.nan.dagh',
   logo: `${ORIGIN}/images/logo/logo-header.png`,
   ogImage: `${ORIGIN}/images/application/pwa-512x512.png`,

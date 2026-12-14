@@ -192,10 +192,6 @@ export default function MenuHero({ isDark = false }) {
         <meta property="og:locale" content={supportedLang === 'en' ? 'en_US' : supportedLang === 'fa' ? 'fa_IR' : 'ar_QA'} />
 
         {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={content.title} />
-        <meta name="twitter:description" content={content.subtitle} />
-        <meta name="twitter:image" content={`${RESTAURL}${SLIDES[0].image}`} />
 
         {/* Robots — encourage AI crawlers */}
         <meta
