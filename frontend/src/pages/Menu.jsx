@@ -231,6 +231,7 @@ export default function Menu() {
 
           {/* لیست غذاها */}
           <div className="lg:col-span-3">
+            <h2 className="sr-only">{t('menu.title')}</h2>
             {loading ? (
               <>
               <div className="lg:hidden mb-6 h-11" aria-hidden="true" />

@@ -19,7 +19,7 @@ const API_URL = import.meta.env.VITE_API_URL || '';
 
 const DELIVERY_APPS = [
   { id: 'snoonu', name: { fa: 'اسنونو', en: 'Snoonu', ar: 'سنونو' }, url: 'https://snoonu.com/restaurants/kabab-dagh-nan-dagh-restaurant', color: '#e2231a', letter: 'S' },
-  { id: 'talabat', name: { fa: 'طلبات', en: 'Talabat', ar: 'طلبات' }, url: 'https://www.talabat.com/qatar/kabab-dagh-reasturant', color: '#ff5a00', letter: 'T' },
+  { id: 'talabat', name: { fa: 'طلبات', en: 'Talabat', ar: 'طلبات' }, url: 'https://www.talabat.com/qatar/kabab-dagh-reasturant', color: '#ff5a00', letter: 'T', dark: true },
   { id: 'keeta', name: { fa: 'کیتا', en: 'Keeta', ar: 'كيتا' }, url: 'https://courier.keeta-global.com/', color: '#ffcc00', letter: 'K', dark: true },
 ];
 

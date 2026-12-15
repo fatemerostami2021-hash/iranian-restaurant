@@ -80,7 +80,7 @@ export default function Footer() {
         {/* ردیف ۱: لوگو + ساعت + آیکون‌ها */}
         <div className="flex items-center justify-between mb-3">
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <img src="/images/logo/logo-header.webp" alt="Logo" className="h-6 w-auto object-contain" />
+            <img src="/images/logo/logo-header.webp" alt="Logo" className="h-6 w-auto object-contain" width="200" height="129" />
             <span className={`text-sm font-bold ${accentText}`}>{t('restaurant.name')}</span>
           </Link>
           
@@ -143,7 +143,7 @@ export default function Footer() {
           {/* برندینگ */}
           <div className="space-y-3">
             <Link to="/" className="flex items-center gap-2">
-              <img src="/images/logo/logo-header.webp" alt="Logo" className="h-10 w-auto object-contain" />
+              <img src="/images/logo/logo-header.webp" alt="Logo" className="h-10 w-auto object-contain" width="200" height="129" />
               <span className={`text-lg font-bold ${accentText}`}>{t('restaurant.name')}</span>
             </Link>
             <p className={`text-sm leading-relaxed ${mutedClass}`}>

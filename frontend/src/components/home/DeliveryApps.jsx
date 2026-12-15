@@ -20,6 +20,7 @@ const APPS = [
     name: { fa: "طلبات", en: "Talabat", ar: "طلبات" },
     url: "https://www.talabat.com/qatar/kabab-dagh-reasturant",
     color: "#ff5a00",
+    textColor: "#1A1A1A",
     letter: "T",
   },
   {
@@ -27,6 +28,7 @@ const APPS = [
     name: { fa: "کیتا", en: "Keeta", ar: "كيتا" },
     url: "https://courier.keeta-global.com/",
     color: "#ffcc00",
+    textColor: "#1A1A1A",
     letter: "K",
   },
 ];
@@ -205,7 +207,7 @@ export default function DeliveryApps() {
         className="inline-flex items-center gap-2.5 px-6 md:px-8 py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg whitespace-nowrap select-none"
         style={{
           backgroundColor: item.color,
-          color: isApp ? "#fff" : item.textColor || "#fff",
+          color: item.textColor || "#fff",
           boxShadow: isApp
             ? `0 8px 24px ${item.color}40`
             : `0 8px 24px ${item.color}30`,
@@ -214,7 +216,7 @@ export default function DeliveryApps() {
         {isApp ? (
           <span
             className="flex items-center justify-center w-6 h-6 rounded-full text-xs font-black"
-            style={{ backgroundColor: "rgba(255,255,255,0.25)", color: "#fff" }}
+            style={{ backgroundColor: item.textColor ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.25)", color: "inherit" }}
           >
             {item.letter}
           </span>

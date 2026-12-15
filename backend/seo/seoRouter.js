@@ -254,6 +254,12 @@ export function createSeoRouter({ Article, Dish, distDir = process.env.FRONTEND_
     await page(res, 200, {
       ...PAGES['/menu'],
       path: '/menu',
+      preloadImages: [{
+        href: '/images/hero/picture/Kebab-Dagh-menu-hero-960.webp',
+        srcset: '/images/hero/picture/Kebab-Dagh-menu-hero-640.webp 640w, /images/hero/picture/Kebab-Dagh-menu-hero-960.webp 960w, /images/hero/picture/Kebab-Dagh-menu-hero.webp 1400w',
+        sizes: '100vw',
+      }],
+      
       snapshot: menuSnapshot(dishes),
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'Menu', name: `${SITE.name} Menu`, url: `${SITE.origin}/menu`, inLanguage: 'en', hasMenuSection: sections },

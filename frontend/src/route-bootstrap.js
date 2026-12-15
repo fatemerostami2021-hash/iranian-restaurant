@@ -44,14 +44,7 @@ if (fontStylesheet) {
   else fontStylesheet.addEventListener('load', activateFontStylesheet, { once: true });
 }
 
-if (path === '/menu') {
-  const preload = document.createElement('link');
-  preload.rel = 'preload';
-  preload.as = 'image';
-  preload.href = '/images/hero/picture/Kebab-Dagh-menu-hero.webp';
-  preload.setAttribute('fetchpriority', 'high');
-  document.head.appendChild(preload);
-}
+// the /menu hero image is preloaded by the server-rendered HTML (backend/seo), which is earlier than any script
 
 if (path !== '') {
   document.getElementById('app-shell')?.remove();

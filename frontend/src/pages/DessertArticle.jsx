@@ -216,6 +216,10 @@ export default function DessertArticle() {
         <meta property="og:site_name" content={restaurantFacts.name} />
 
         {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={content.meta.title} />
+        <meta name="twitter:description" content={content.meta.description} />
+        <meta name="twitter:image" content={`${restaurantFacts.url}${content.hero.image}`} />
 
         {/* Article-specific */}
         <meta property="article:published_time" content="2025-01-15T08:00:00+03:00" />

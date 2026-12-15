@@ -192,6 +192,10 @@ export default function MenuHero({ isDark = false }) {
         <meta property="og:locale" content={supportedLang === 'en' ? 'en_US' : supportedLang === 'fa' ? 'fa_IR' : 'ar_QA'} />
 
         {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={content.title} />
+        <meta name="twitter:description" content={content.subtitle} />
+        <meta name="twitter:image" content={`${RESTAURL}${SLIDES[0].image}`} />
 
         {/* Robots — encourage AI crawlers */}
         <meta
@@ -220,6 +224,10 @@ export default function MenuHero({ isDark = false }) {
             >
               <motion.img
                 src={SLIDES[current].image}
+                srcSet="/images/hero/picture/Kebab-Dagh-menu-hero-640.webp 640w, /images/hero/picture/Kebab-Dagh-menu-hero-960.webp 960w, /images/hero/picture/Kebab-Dagh-menu-hero.webp 1400w"
+                sizes="100vw"
+                width="1400"
+                height="788"
                 alt={SLIDES[current].alt}
                 className="w-full h-full object-cover"
                 initial={{ scale: 1 }}
@@ -231,7 +239,7 @@ export default function MenuHero({ isDark = false }) {
                   ease: 'easeInOut',
                 }}
                 loading="eager"
-                fetchpriority="high"
+                fetchPriority="high"
               />
             </motion.div>
           </AnimatePresence>

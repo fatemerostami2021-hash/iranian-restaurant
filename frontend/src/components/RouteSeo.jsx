@@ -166,10 +166,16 @@ export default function RouteSeo() {
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={OG_IMAGE} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:domain" content="kababdagh.com" />
+      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image:alt" content="Kabab Dagh Nan Dagh Iranian restaurant in Doha" />
       {page && <title>{page.t}</title>}
       {page && <meta name="description" content={page.d} />}
       {page && <meta property="og:title" content={page.t} />}
       {page && <meta property="og:description" content={page.d} />}
+      {page && <meta name="twitter:title" content={page.t} />}
+      {page && <meta name="twitter:description" content={page.d} />}
     </Helmet>
   );
 }
